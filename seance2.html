@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📋 SÉANCE 2 - Cahier des charges & SysML</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff8e1, #ffecb3);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #e65100; border-bottom: 4px solid #ff9800; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #f57c00; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #ff9800; padding-left: 20px; background: linear-gradient(90deg, #fff8e1, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #ef6c00; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4CAF50;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.encadre {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    border-left: 10px solid #ff9800;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #e1f5fe;
+    padding: 20px;
+    border-left: 6px solid #0288d1;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.activite {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    border-left: 10px solid #9c27b0;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.etape {
+    background: white;
+    border: 4px solid #ff9800;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #ff9800;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #ff9800;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #fff8e1; }
+tr:hover { background-color: #ffe0b2; }
+.schema {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #4CAF50;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+.tinkercad-box {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    padding: 30px;
+    border-left: 10px solid #2196F3;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ff9800;
+    border-radius: 5px;
+    font-size: 1em;
+    margin: 10px 0;
+}
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+.calcul-box {
+    background-color: #e8f5e9;
+    border: 3px solid #4CAF50;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>📋 SÉANCE 2</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Cahier des charges & SysML</h2>
+<p style="font-size: 1.2em; margin: 0;">Durée : 1h30 | Découverte de Tinkercad</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #2e7d32; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Ce qu'est un <strong>CAHIER DES CHARGES</strong><br>
+✅ Différencier les <strong>EXIGENCES</strong> et les <strong>CONTRAINTES</strong><br>
+✅ Lire et créer des <strong>SCHÉMAS SYSML</strong><br>
+✅ Calculer une <strong>RÉSISTANCE</strong> avec la loi d'Ohm<br>
+✅ Utiliser <strong>TINKERCAD</strong> pour simuler un circuit<br>
+✅ Créer votre premier circuit virtuel Arduino !<br><br>
+<strong>En résumé :</strong> Vous allez concevoir votre feu tricolore sur papier ET virtuellement ! 🎨
+</div>
+
+<h2>📚 PARTIE 1 : Le Cahier des Charges (CdC)</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">📖 Qu'est-ce qu'un Cahier des Charges ?</h3>
+
+<strong>Définition :</strong><br>
+Le cahier des charges (CdC) est un document qui décrit <strong>PRÉCISÉMENT</strong> ce que doit faire l'objet technique et les contraintes à respecter.<br><br>
+
+<strong>🎯 À quoi ça sert ?</strong><br>
+• Dire EXACTEMENT ce qu'on veut créer<br>
+• Éviter les malentendus entre le client et les ingénieurs<br>
+• Fixer les limites (budget, temps, matériaux...)<br>
+• Vérifier à la fin si l'objet répond bien à ce qui était demandé<br><br>
+
+<div class="exemple">
+<strong>💡 Exemple concret :</strong><br><br>
+Imaginez que vous commandez un gâteau d'anniversaire :<br><br>
+<strong>Sans cahier des charges :</strong><br>
+"Je veux un gâteau."<br>
+→ Vous risquez d'avoir un gâteau au chocolat alors que vous détestez ça !<br><br>
+
+<strong>Avec cahier des charges :</strong><br>
+"Je veux un gâteau :<br>
+• Forme : rond, 25 cm de diamètre<br>
+• Goût : vanille avec glaçage fraise<br>
+• Pour : 10 personnes<br>
+• Budget : maximum 30€<br>
+• Délai : prêt pour samedi 15h"<br><br>
+→ Là, vous êtes sûr d'avoir CE QUE VOUS VOULEZ ! ✅
+</div>
+</div>
+
+<h3>📝 Les 3 types d'éléments dans un CdC :</h3>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> EXIGENCES FONCTIONNELLES</h4>
+
+<strong>Définition :</strong> Ce que l'objet DOIT FAIRE (les fonctions)<br><br>
+
+<strong>Questions clés :</strong><br>
+• Que doit faire l'objet ?<br>
+• Quelles sont ses fonctions principales ?<br>
+• Comment doit-il se comporter ?<br><br>
+
+<div class="exemple">
+<strong>Exemples pour notre FEU TRICOLORE :</strong><br><br>
+✅ Le feu doit respecter le cycle : Vert → Orange → Rouge<br>
+✅ Le feu vert doit rester allumé 3 secondes<br>
+✅ Le feu orange doit rester allumé 1 seconde<br>
+✅ Le feu rouge doit rester allumé 3 secondes<br>
+✅ Le cycle doit se répéter automatiquement<br>
+✅ Une seule LED doit être allumée à la fois
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> EXIGENCES TECHNIQUES</h4>
+
+<strong>Définition :</strong> AVEC QUOI et COMMENT on va le faire (les moyens)<br><br>
+
+<strong>Questions clés :</strong><br>
+• Quels composants utiliser ?<br>
+• Quelles technologies ?<br>
+• Quelles caractéristiques techniques ?<br><br>
+
+<div class="exemple">
+<strong>Exemples pour notre FEU TRICOLORE :</strong><br><br>
+✅ Utiliser une carte Arduino Uno<br>
+✅ Utiliser 3 LEDs : 1 rouge, 1 orange, 1 verte<br>
+✅ Utiliser 3 résistances de 220Ω<br>
+✅ Programmer avec Tinkercad (blocs)<br>
+✅ Tension d'alimentation : 5V (via USB)<br>
+✅ Utiliser les pins 11, 12, 13 pour les LEDs
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> CONTRAINTES</h4>
+
+<strong>Définition :</strong> Les LIMITES à respecter (ce qu'on ne peut PAS dépasser)<br><br>
+
+<strong>Types de contraintes :</strong><br>
+• Économiques (budget maximum)<br>
+• Temporelles (délai)<br>
+• Sécurité (protection des composants)<br>
+• Environnementales (écologie, recyclage)<br>
+• Ergonomiques (facilité d'utilisation)<br><br>
+
+<div class="exemple">
+<strong>Exemples pour notre FEU TRICOLORE :</strong><br><br>
+✅ <strong>Budget :</strong> Coût total < 30€<br>
+✅ <strong>Sécurité :</strong> Courant dans les LEDs < 20mA<br>
+✅ <strong>Délai :</strong> Projet terminé en 6 séances<br>
+✅ <strong>Ergonomie :</strong> Les 3 couleurs doivent être facilement distinguables<br>
+✅ <strong>Fiabilité :</strong> Le programme ne doit jamais planter<br>
+✅ <strong>Énergie :</strong> Consommation minimale (écologie)
+</div>
+</div>
+
+<h3>📋 NOTRE Cahier des Charges COMPLET :</h3>
+
+<table>
+<tr>
+<th style="width: 25%;">Type</th>
+<th style="width: 40%;">Description précise</th>
+<th style="width: 35%;">Critère de validation</th>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td rowspan="6"><strong>EXIGENCES<br>FONCTIONNELLES</strong><br><br>(Ce que ça doit FAIRE)</td>
+<td>Le cycle doit être : Vert → Orange → Rouge</td>
+<td>Ordre respecté à 100%</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td>LED verte : 3 secondes</td>
+<td>Précision ± 0.5 seconde</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td>LED orange : 1 seconde</td>
+<td>Précision ± 0.5 seconde</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td>LED rouge : 3 secondes</td>
+<td>Précision ± 0.5 seconde</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td>Le cycle se répète automatiquement</td>
+<td>Boucle infinie sans arrêt</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td>Une seule LED allumée à la fois</td>
+<td>Les 2 autres sont éteintes</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td rowspan="6"><strong>EXIGENCES<br>TECHNIQUES</strong><br><br>(AVEC QUOI le faire)</td>
+<td>Carte Arduino Uno</td>
+<td>Modèle imposé</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td>3 LEDs (rouge, orange/jaune, verte)</td>
+<td>LEDs 5mm standard</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td>3 résistances de 220Ω</td>
+<td>Tolérance ± 5% (bande or)</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td>Programmation par BLOCS (Tinkercad)</td>
+<td>Pas de code texte</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td>Utilisation des pins 11, 12, 13</td>
+<td>Pins numériques OUTPUT</td>
+</tr>
+<tr style="background-color: #e3f2fd;">
+<td>Alimentation par USB (5V)</td>
+<td>Pas d'alimentation externe</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td rowspan="6"><strong>CONTRAINTES</strong><br><br>(LIMITES à respecter)</td>
+<td><strong>Économique :</strong> Coût du matériel</td>
+<td>< 30€ pour tout le kit</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td><strong>Sécurité :</strong> Protection des LEDs</td>
+<td>Courant < 20mA par LED</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td><strong>Temporelle :</strong> Délai de réalisation</td>
+<td>6 séances maximum</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td><strong>Ergonomique :</strong> Visibilité des couleurs</td>
+<td>3 couleurs bien distinctes</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td><strong>Fiabilité :</strong> Fonctionnement continu</td>
+<td>Pas de plantage/bug</td>
+</tr>
+<tr style="background-color: #fff3e0;">
+<td><strong>Énergie :</strong> Consommation électrique</td>
+<td>< 0.5W au total</td>
+</tr>
+</table>
+
+<h2>📊 PARTIE 2 : Le langage SysML</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🔷 Qu'est-ce que SysML ?</h3>
+
+<strong>SysML</strong> = <strong>Sys</strong>tems <strong>M</strong>odeling <strong>L</strong>anguage<br>
+(Langage de Modélisation des Systèmes)<br><br>
+
+<strong>À quoi ça sert ?</strong><br>
+C'est un langage graphique (avec des dessins/schémas) pour décrire des systèmes techniques complexes.<br>
+C'est comme une "langue internationale" que tous les ingénieurs comprennent !<br><br>
+
+<strong>🎯 Pourquoi c'est important ?</strong><br>
+• Un dessin vaut mieux que 1000 mots<br>
+• Tout le monde comprend la même chose<br>
+• Permet de repérer les erreurs AVANT de fabriquer<br>
+• Utilisé dans l'industrie (aéronautique, automobile, électronique...)<br><br>
+
+<div class="astuce">
+💡 <strong>Info :</strong> Nous utiliserons une version <strong>SIMPLIFIÉE</strong> de SysML, avec des diagrammes de blocs faciles à comprendre !
+</div>
+</div>
+
+<h3>📦 Diagramme de BLOCS - Vue d'ensemble :</h3>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">NOTRE FEU TRICOLORE en BLOCS</strong><br><br>
+<pre style="font-size: 1em;">
+┌────────────────────────────────────────────────────────┐
+│          🚦 SYSTÈME FEU TRICOLORE                      │
+├────────────────────────────────────────────────────────┤
+│                                                        │
+│  ┌─────────────┐           ┌──────────────┐          │
+│  │ALIMENTATION │──────────→│   ARDUINO    │          │
+│  │             │           │    UNO       │          │
+│  │  USB 5V     │           │  (Cerveau)   │          │
+│  └─────────────┘           └──────┬───────┘          │
+│                                   │                   │
+│        ┌──────────────────────────┼─────────────┐    │
+│        │                          │             │    │
+│        ↓                          ↓             ↓    │
+│  ┌──────────┐             ┌──────────┐   ┌──────────┐│
+│  │Résistance│             │Résistance│   │Résistance││
+│  │  220Ω    │             │  220Ω    │   │  220Ω    ││
+│  │ (Rouge-  │             │ (Rouge-  │   │ (Rouge-  ││
+│  │  Rouge-  │             │  Rouge-  │   │  Rouge-  ││
+│  │  Marron) │             │  Marron) │   │  Marron) ││
+│  └────┬─────┘             └────┬─────┘   └────┬─────┘│
+│       │                        │              │      │
+│       ↓                        ↓              ↓      │
+│  ┌──────────┐             ┌──────────┐   ┌──────────┐│
+│  │   LED    │             │   LED    │   │   LED    ││
+│  │  VERTE   │             │  ORANGE  │   │  ROUGE   ││
+│  │ (Signal) │             │ (Signal) │   │ (Signal) ││
+│  │  Pin 11  │             │  Pin 12  │   │  Pin 13  ││
+│  └────┬─────┘             └────┬─────┘   └────┬─────┘│
+│       │                        │              │      │
+│       └────────────────────────┴──────────────┘      │
+│                           │                          │
+│                       GND (Masse)                    │
+│                           ↓                          │
+│                   Référence 0V                       │
+└────────────────────────────────────────────────────────┘
+
+<strong>LÉGENDE :</strong>
+• Flèches → : Flux d'énergie ou de signal
+• Blocs rectangulaires : Composants du système
+• GND : Ground (masse, référence électrique 0V)
+</pre>
+</div>
+
+<h3>🔌 Schéma de CÂBLAGE détaillé :</h3>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">COMMENT CONNECTER LES COMPOSANTS</strong><br><br>
+<pre style="font-size: 1em;">
+ARDUINO UNO                          BREADBOARD
+                                
+Pin 13 ────────┬
+               │
+          ┌────▼─────┐
+          │ R 220Ω   │  ← Résistance (protection)
+          └────┬─────┘
+               │
+            ┌──▼──┐
+            │ LED │ ROUGE
+            │  ─  │ (anode + patte longue)
+            │ [R] │
+            └──┬──┘
+               │ (cathode - patte courte)
+               │
+Pin 12 ────────┼────┬
+               │    │
+          ┌────▼────▼──┐
+          │  R 220Ω    │
+          └────┬────────┘
+               │
+            ┌──▼──┐
+            │ LED │ ORANGE
+            │  ─  │
+            │ [O] │
+            └──┬──┘
+               │
+Pin 11 ────────┼────┼────┬
+               │    │    │
+          ┌────▼────▼────▼──┐
+          │    R 220Ω       │
+          └────┬─────────────┘
+               │
+            ┌──▼──┐
+            │ LED │ VERTE
+            │  ─  │
+            │ [V] │
+            └──┬──┘
+               │
+GND ───────────┴────┴────┴──── (Toutes les cathodes -)
+
+
+<strong>RÈGLES IMPORTANTES :</strong>
+1. Toutes les ANODES (+) vont vers l'Arduino (via résistance)
+2. Toutes les CATHODES (-) vont vers GND (masse commune)
+3. TOUJOURS mettre une résistance entre Arduino et LED !
+4. Respecter les numéros de pins : 11=Vert, 12=Orange, 13=Rouge
+</pre>
+</div>
+
+<h2>⚡ PARTIE 3 : CALCUL des résistances (Loi d'Ohm)</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">📐 Pourquoi faut-il des résistances ?</h3>
+
+Les LEDs sont des composants <strong>FRAGILES</strong>. Si on met trop de courant, elles <strong>GRILLENT</strong> ! 💥<br><br>
+
+<strong>Problème :</strong><br>
+• Arduino fournit 5V<br>
+• Une LED ne supporte que ~2V<br>
+• Sans protection, la LED reçoit 5V → Elle explose ! 💀<br><br>
+
+<strong>Solution :</strong><br>
+On met une <strong>résistance</strong> qui va "manger" le surplus de tension !<br>
+Résistance = un "ralentisseur" pour l'électricité 🚧
+</div>
+
+<h3>🧮 La formule magique : LOI D'OHM</h3>
+
+<div class="calcul-box">
+<strong style="font-size: 1.3em;">📝 FORMULE À CONNAÎTRE PAR CŒUR :</strong><br><br>
+
+<div style="background: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 1.5em; margin: 20px 0; border: 3px solid #4CAF50;">
+<strong>R = (V<sub>Arduino</sub> - V<sub>LED</sub>) / I</strong>
+</div>
+
+<strong>Où :</strong><br>
+• <strong>R</strong> = Résistance (en Ohms Ω)<br>
+• <strong>V<sub>Arduino</sub></strong> = Tension fournie par l'Arduino = 5V<br>
+• <strong>V<sub>LED</sub></strong> = Tension de fonctionnement de la LED = 2V environ<br>
+• <strong>I</strong> = Courant souhaité dans la LED = 20mA = 0,02A<br><br>
+
+<div class="important">
+<strong>⚠️ UNITÉS IMPORTANTES :</strong><br>
+• Tension (V) = en Volts<br>
+• Courant (I) = en Ampères (A) → 20mA = 0,02A = 0,020A<br>
+• Résistance (R) = en Ohms (Ω)
+</div>
+</div>
+
+<h3>💡 CALCUL COMPLET - Étape par étape :</h3>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> On écrit ce qu'on sait</h4>
+
+<div class="calcul-box">
+<strong>Données :</strong><br>
+• V<sub>Arduino</sub> = 5V (fourni par l'Arduino)<br>
+• V<sub>LED</sub> = 2V (besoin de la LED)<br>
+• I = 20mA = 0,02A (courant recommandé pour la LED)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> On applique la formule</h4>
+
+<div class="calcul-box">
+R = (V<sub>Arduino</sub> - V<sub>LED</sub>) / I<br><br>
+
+R = (5V - 2V) / 0,02A<br><br>
+
+R = 3V / 0,02A<br><br>
+
+R = <strong>150Ω</strong>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> On choisit une valeur STANDARD</h4>
+
+<div class="calcul-box">
+<strong>Résultat du calcul :</strong> 150Ω minimum<br><br>
+
+<strong>Mais...</strong> Les résistances n'existent pas dans toutes les valeurs !<br><br>
+
+<strong>Valeurs standard disponibles :</strong><br>
+100Ω - 150Ω - <strong style="color: #4CAF50;">220Ω</strong> - 330Ω - 470Ω - 1000Ω...<br><br>
+
+<strong>On ch

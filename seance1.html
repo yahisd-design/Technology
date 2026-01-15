@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 SÉANCE 1 - Analyse d'un objet technique</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #0a3d62 0%, #1e6091 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #0a3d62; border-bottom: 4px solid #4CAF50; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #1e6091; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #4CAF50; padding-left: 20px; background: linear-gradient(90deg, #f0f8ff, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #2c5f7a; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4CAF50;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.encadre {
+    background: linear-gradient(135deg, #eaf2ff, #d4e6ff);
+    padding: 30px;
+    border-left: 10px solid #0a3d62;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #e1f5fe;
+    padding: 20px;
+    border-left: 6px solid #0288d1;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.activite {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    border-left: 10px solid #9c27b0;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.etape {
+    background: white;
+    border: 4px solid #2196F3;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #2196F3;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #0a3d62;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #f9f9f9; }
+tr:hover { background-color: #e3f2fd; }
+.schema {
+    background: linear-gradient(135deg, #f0f8ff, #e3f2fd);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #4CAF50;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    margin: 10px 0;
+}
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>📊 SÉANCE 1</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Analyser un objet technique</h2>
+<p style="font-size: 1.2em; margin: 0;">Durée : 1 heure | Projet Feu Tricolore 3ème</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #2e7d32; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Ce qu'est un <strong>SYSTÈME TECHNIQUE</strong><br>
+✅ Identifier le <strong>BESOIN</strong> d'un objet<br>
+✅ Trouver sa <strong>FONCTION D'USAGE</strong><br>
+✅ Lister les <strong>FONCTIONS TECHNIQUES</strong><br>
+✅ Dessiner un <strong>DIAGRAMME PIEUVRE</strong><br><br>
+<strong>En résumé :</strong> Vous saurez analyser N'IMPORTE QUEL objet technique comme un vrai ingénieur ! 🔧
+</div>
+
+<h2>📚 PARTIE 1 : COURS - Les 4 définitions essentielles</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">📖 Les mots-clés à connaître ABSOLUMENT :</h3>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> SYSTÈME TECHNIQUE</h4>
+
+<strong>📝 Définition :</strong><br>
+C'est un ensemble organisé de plusieurs éléments (composants, matériaux, énergie) qui travaillent ENSEMBLE pour répondre à un besoin.<br><br>
+
+<div class="exemple">
+<strong>💡 Exemples pour bien comprendre :</strong><br><br>
+
+<strong>🚲 Un VÉLO :</strong><br>
+• Cadre + roues + pédales + chaîne + freins = SYSTÈME TECHNIQUE<br>
+• Tous ces éléments travaillent ensemble pour vous permettre de vous déplacer<br><br>
+
+<strong>📱 Un SMARTPHONE :</strong><br>
+• Écran + batterie + processeur + antennes + caméra = SYSTÈME TECHNIQUE<br>
+• Tous ces éléments permettent de communiquer, prendre des photos, naviguer sur internet<br><br>
+
+<strong>🚦 Un FEU TRICOLORE :</strong><br>
+• LEDs + horloge + carte électronique + boîtier + électricité = SYSTÈME TECHNIQUE<br>
+• Tous ces éléments permettent de réguler la circulation
+</div>
+
+<div class="important">
+<strong>⚠️ Point important :</strong> Un système technique, ce n'est PAS un seul composant, c'est PLUSIEURS éléments qui fonctionnent ENSEMBLE !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> BESOIN</h4>
+
+<strong>📝 Définition :</strong><br>
+C'est la nécessité ressentie par l'utilisateur. C'est le PROBLÈME à résoudre.<br><br>
+
+<strong>🔍 Question clé pour identifier le besoin :</strong><br>
+<em>"POURQUOI cet objet existe-t-il ? Quel problème résout-il ?"</em><br><br>
+
+<div class="exemple">
+<strong>💡 Exemples de BESOINS :</strong><br><br>
+
+<strong>🚦 Feu tricolore :</strong><br>
+• <strong>Problème :</strong> Aux carrefours, les voitures arrivent de plusieurs directions et risquent de se percuter<br>
+• <strong>Besoin :</strong> Organiser qui passe en premier pour éviter les accidents mortels<br><br>
+
+<strong>🚲 Vélo :</strong><br>
+• <strong>Problème :</strong> Se déplacer rapidement sans polluer et sans dépenser d'argent en essence<br>
+• <strong>Besoin :</strong> Moyen de transport écologique, économique et rapide<br><br>
+
+<strong>📱 Smartphone :</strong><br>
+• <strong>Problème :</strong> Communiquer avec les gens à distance, accéder à internet n'importe où<br>
+• <strong>Besoin :</strong> Rester connecté en permanence avec le monde
+</div>
+
+<div class="astuce">
+<strong>💡 Astuce pour trouver le besoin :</strong><br>
+Imaginez qu'on supprime cet objet du monde. Quel problème cela créerait-il ? C'est ça, le besoin !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> FONCTION D'USAGE</h4>
+
+<strong>📝 Définition :</strong><br>
+C'est le SERVICE rendu par l'objet à l'utilisateur. C'est ce que l'objet FAIT concrètement pour vous.<br><br>
+
+<strong>🔍 Question clé pour identifier la fonction d'usage :</strong><br>
+<em>"À QUOI ça sert concrètement ?"</em><br><br>
+
+<div class="exemple">
+<strong>💡 Exemples de FONCTIONS D'USAGE :</strong><br><br>
+
+<strong>🚦 Feu tricolore :</strong><br>
+• <strong>Service rendu :</strong> Réguler la circulation en indiquant qui peut passer, qui doit ralentir, qui doit s'arrêter<br><br>
+
+<strong>🚲 Vélo :</strong><br>
+• <strong>Service rendu :</strong> Permettre à une personne de se déplacer en pédalant<br><br>
+
+<strong>📱 Smartphone :</strong><br>
+• <strong>Service rendu :</strong> Téléphoner, envoyer des messages, naviguer sur internet, prendre des photos<br><br>
+
+<strong>🖊️ Stylo :</strong><br>
+• <strong>Service rendu :</strong> Permettre d'écrire sur du papier
+</div>
+
+<div class="important">
+<strong>⚠️ Différence BESOIN vs FONCTION D'USAGE :</strong><br>
+• <strong>BESOIN</strong> = Le problème à résoudre (POURQUOI l'objet existe)<br>
+• <strong>FONCTION D'USAGE</strong> = Le service rendu (À QUOI sert l'objet)<br><br>
+Exemple feu : BESOIN = sécuriser | FONCTION = réguler
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> FONCTIONS TECHNIQUES</h4>
+
+<strong>📝 Définition :</strong><br>
+Ce sont les ACTIONS précises que le système doit réaliser pour remplir sa fonction d'usage.<br><br>
+
+<strong>🔍 Question clé pour identifier les fonctions techniques :</strong><br>
+<em>"COMMENT le système fait-il pour rendre ce service ?"</em><br><br>
+
+<div class="exemple">
+<strong>💡 Exemple détaillé du FEU TRICOLORE :</strong><br><br>
+
+<strong>Fonction d'usage :</strong> Réguler la circulation<br><br>
+
+<strong>Pour y arriver, le feu doit faire plusieurs choses :</strong><br><br>
+
+<strong>FT1 - Émettre de la lumière :</strong><br>
+→ Allumer et éteindre des lumières de couleurs différentes (rouge, orange, vert)<br>
+→ Utiliser des LEDs très lumineuses<br><br>
+
+<strong>FT2 - Respecter un ordre précis :</strong><br>
+→ Toujours faire : Vert → Orange → Rouge → Vert (jamais l'inverse !)<br>
+→ Ne JAMAIS passer directement de Vert à Rouge (c'est dangereux !)<br><br>
+
+<strong>FT3 - Gérer le temps avec précision :</strong><br>
+→ Chaque couleur doit rester allumée exactement X secondes<br>
+→ Exemple : Vert 5s, Orange 2s, Rouge 5s<br>
+→ Utiliser une horloge électronique interne<br><br>
+
+<strong>FT4 - Être visible de loin :</strong><br>
+→ Fonctionner de jour comme de nuit<br>
+→ LEDs très lumineuses (plus puissantes que les anciennes ampoules)<br>
+→ Être placé en hauteur sur un poteau<br><br>
+
+<strong>FT5 - Résister aux conditions extérieures :</strong><br>
+→ Supporter la pluie, la neige, le vent<br>
+→ Fonctionner par -20°C l'hiver et +40°C l'été<br>
+→ Boîtier étanche et solide<br><br>
+
+<strong>FT6 - Consommer peu d'énergie :</strong><br>
+→ Les LEDs consomment 10 fois moins que les vieilles ampoules<br>
+→ Important pour l'écologie et l'économie de la ville
+</div>
+</div>
+</div>
+
+<h2>🚦 PARTIE 2 : APPLICATION au feu tricolore</h2>
+
+<table>
+<tr>
+<th style="width: 30%; background-color: #4CAF50;">Question d'analyse</th>
+<th style="background-color: #4CAF50;">Réponse DÉTAILLÉE pour le feu tricolore</th>
+</tr>
+<tr>
+<td><strong>Quel est le BESOIN ?</strong><br><em>(Quel problème résoudre ?)</em></td>
+<td>
+Aux carrefours (intersections), plusieurs routes se croisent. Si personne ne dit qui passe en premier, les véhicules risquent de se percuter et de provoquer des <strong>accidents graves voire mortels</strong>.<br><br>
+Sans organisation, ce serait le chaos : chacun voudrait passer en même temps !<br><br>
+<strong>➡️ BESOIN :</strong> Sécuriser et organiser la circulation pour éviter les collisions
+</td>
+</tr>
+<tr>
+<td><strong>Quelle est la FONCTION D'USAGE ?</strong><br><em>(À quoi ça sert ?)</em></td>
+<td>
+Le feu tricolore doit <strong>réguler le trafic</strong> en indiquant clairement à chaque usager ce qu'il doit faire :<br><br>
+• 🟢 <strong>FEU VERT :</strong> Vous POUVEZ passer en toute sécurité<br>
+• 🟠 <strong>FEU ORANGE :</strong> ATTENTION ! Ralentissez et préparez-vous à vous arrêter<br>
+• 🔴 <strong>FEU ROUGE :</strong> STOP ! Vous devez vous arrêter obligatoirement<br><br>
+<strong>➡️ FONCTION D'USAGE :</strong> Réguler la circulation aux intersections
+</td>
+</tr>
+<tr>
+<td><strong>Qui sont les UTILISATEURS ?</strong></td>
+<td>
+Toutes les personnes qui circulent aux carrefours :<br><br>
+• 🚗 <strong>Automobilistes</strong> (voitures, camions, bus)<br>
+• 🏍️ <strong>Motards</strong> (motos, scooters)<br>
+• 🚴 <strong>Cyclistes</strong><br>
+• 🚶 <strong>Piétons</strong> qui traversent<br>
+• ♿ <strong>Personnes à mobilité réduite</strong><br>
+• 👁️ <strong>Personnes malvoyantes</strong> (grâce au signal sonore)
+</td>
+</tr>
+<tr>
+<td><strong>Pourquoi ces 3 couleurs ?</strong></td>
+<td>
+Ces couleurs ne sont PAS choisies au hasard !<br><br>
+• 🔴 <strong>ROUGE :</strong> Couleur universelle du DANGER et de l'INTERDICTION<br>
+&nbsp;&nbsp;→ Dans le monde entier, le rouge signifie "ARRÊT OBLIGATOIRE"<br>
+&nbsp;&nbsp;→ C'est la couleur la plus visible de loin<br><br>
+• 🟠 <strong>ORANGE :</strong> Couleur de TRANSITION et d'ATTENTION<br>
+&nbsp;&nbsp;→ Prévient qu'il faut se préparer à s'arrêter<br>
+&nbsp;&nbsp;→ Évite les freinages brutaux et dangereux<br><br>
+• 🟢 <strong>VERT :</strong> Couleur POSITIVE d'AUTORISATION<br>
+&nbsp;&nbsp;→ Signifie "c'est bon, vous pouvez y aller"<br>
+&nbsp;&nbsp;→ Couleur apaisante et rassurante
+</td>
+</tr>
+<tr>
+<td><strong>Pourquoi pas seulement 2 couleurs ?</strong></td>
+<td>
+Si on avait seulement ROUGE et VERT :<br><br>
+❌ Passage brutal de VERT à ROUGE → freinages d'urgence<br>
+❌ Risque d'accidents par freinage trop violent<br>
+❌ Pas de temps pour anticiper<br>
+❌ Plus stressant pour les conducteurs<br><br>
+✅ Avec l'ORANGE entre les deux :<br>
+→ Transition en douceur<br>
+→ Temps pour anticiper et ralentir<br>
+→ Moins d'accidents<br>
+→ Plus de sécurité pour tous
+</td>
+</tr>
+</table>
+
+<h2>⚙️ PARTIE 3 : Les fonctions techniques détaillées</h2>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">DIAGRAMME PIEUVRE - Analyse fonctionnelle</strong><br><br>
+<pre style="font-size: 1.05em;">
+                 🌩️ ÉNERGIE ÉLECTRIQUE
+                        │
+                        │ FP1: Convertir l'énergie
+                        │     en lumière
+                        ↓
+    🚗 UTILISATEURS ←──────┬────────→ [FEU TRICOLORE]
+    (automobilistes,       │              │
+     piétons,              │              │
+     cyclistes...)         │              │ FP2: Réguler
+                          │              │     la circulation
+                   FC1:   │              ↓
+                   Informer         🛣️ INTERSECTION
+                   clairement         (Carrefour)
+                          │
+                          │
+                 ☀️🌧️ ENVIRONNEMENT
+                 (jour, nuit, pluie,
+                  vent, température)
+                          │
+                          │ FC2: Résister aux
+                          │     conditions extérieures
+
+<strong>Légende :</strong>
+• FP = Fonction Principale (l'objectif principal)
+• FC = Fonction Contrainte (contraintes à respecter)
+</pre>
+</div>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">📋 Liste COMPLÈTE des fonctions techniques :</h3>
+
+<table>
+<tr>
+<th style="width: 25%;">Fonction</th>
+<th>Description détaillée</th>
+<th style="width: 30%;">Comment c'est fait ?</th>
+</tr>
+<tr>
+<td><strong>FT1<br>Émettre de la lumière</strong></td>
+<td>
+Allumer et éteindre des feux de 3 couleurs différentes (rouge, orange, vert)<br>
+La lumière doit être visible de loin, même en plein soleil
+</td>
+<td>
+• Utilisation de LEDs (diodes électroluminescentes)<br>
+• 3 LEDs de couleurs différentes<br>
+• Beaucoup plus lumineuses que les ampoules classiques
+</td>
+</tr>
+<tr>
+<td><strong>FT2<br>Respecter un ordre</strong></td>
+<td>
+Le cycle doit TOUJOURS être :<br>
+Vert → Orange → Rouge → (retour au Vert)<br><br>
+JAMAIS l'inverse ou dans le désordre !
+</td>
+<td>
+• Programme informatique dans la carte Arduino<br>
+• Algorithme qui définit l'ordre<br>
+• Impossible de changer l'ordre par erreur
+</td>
+</tr>
+<tr>
+<td><strong>FT3<br>Gérer le temps</strong></td>
+<td>
+Chaque couleur doit rester allumée pendant une durée PRÉCISE<br>
+Exemple : Vert 5s, Orange 2s, Rouge 5s<br>
+Précision au dixième de seconde
+</td>
+<td>
+• Horloge interne de l'Arduino<br>
+• Fonction "delay" (attendre)<br>
+• Compteur de millisecondes très précis
+</td>
+</tr>
+<tr>
+<td><strong>FT4<br>Être visible</strong></td>
+<td>
+Fonctionner de JOUR comme de NUIT<br>
+Être visible par tous les temps<br>
+Visible de loin (plusieurs centaines de mètres)
+</td>
+<td>
+• LEDs ultra-lumineuses (20mA)<br>
+• Positionnement en hauteur (sur poteau)<br>
+• Capot anti-reflet au-dessus<br>
+• Diamètre des feux : 20-30 cm
+</td>
+</tr>
+<tr>
+<td><strong>FT5<br>Résister</strong></td>
+<td>
+Supporter la pluie, la neige, le vent fort<br>
+Fonctionner de -20°C à +50°C<br>
+Résister pendant des années (10-15 ans minimum)
+</td>
+<td>
+• Boîtier étanche (indice IP65)<br>
+• Matériaux résistants (polycarbonate)<br>
+• Joints d'étanchéité<br>
+• Protection contre la foudre
+</td>
+</tr>
+<tr>
+<td><strong>FT6<br>Économiser l'énergie</strong></td>
+<td>
+Consommer le moins d'électricité possible<br>
+Les LEDs consomment 10 fois moins que les vieilles ampoules<br>
+Important pour l'écologie et le budget de la ville
+</td>
+<td>
+• LEDs : 0,04W par LED<br>
+• Anciennes ampoules : 100W<br>
+• Économie : 99% d'énergie en moins !<br>
+• Durée de vie : 50 000 heures (vs 1000h pour ampoules)
+</td>
+</tr>
+</table>
+</div>
+
+<h2>🔍 ACTIVITÉ 1 : Observer un vrai feu tricolore</h2>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #6a1b9a;">📝 MISSION D'OBSERVATION</h3>
+
+<div class="attention">
+<strong>⏰ À faire :</strong> Chez vous, sur le chemin de l'école, ou pendant une sortie en famille<br>
+<strong>📝 À rendre :</strong> Fiche complétée pour la prochaine séance<br>
+<strong>📸 BONUS :</strong> Prenez une photo du feu que vous étudiez !
+</div>
+
+<h4>📋 FICHE D'OBSERVATION À COMPLÉTER</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> OBSERVATION VISUELLE</h4>
+
+<strong>📍 Où se trouve le feu que vous observez ?</strong><br>
+<input type="text" placeholder="Exemple : Carrefour avenue Jean Jaurès / rue de la République">
+
+<strong>🎨 Dessinez le feu tricolore dans le cadre ci-dessous :</strong><br>
+<div style="border: 3px dashed #ccc; height: 300px; margin: 15px 0; background: #fafafa; display: flex; align-items: center; justify-content: center; color: #999; font-size: 1.2em;">
+📸 DESSINEZ ICI ou COLLEZ UNE PHOTO
+</div>
+
+<div class="checklist">
+<strong>✅ Questions à observer :</strong><br><br>
+☐ Combien de feux y a-t-il au carrefour ? <input type="text" style="width: 150px;" placeholder="Réponse"><br><br>
+☐ Dans quel ordre sont les couleurs (de haut en bas) ? <input type="text" style="width: 250px;" placeholder="Exemple : Rouge - Orange - Vert"><br><br>
+☐ Quelle est la forme du boîtier ? <input type="text" style="width: 250px;" placeholder="Carré, rectangulaire, rond..."><br><br>
+☐ Y a-t-il un capot au-dessus pour éviter l'éblouissement ? <label><input type="checkbox"> OUI</label> <label><input type="checkbox"> NON</label><br><br>
+☐ À quelle hauteur environ est placé le feu ? <input type="text" style="width: 150px;" placeholder="Exemple : 4 mètres"><br><br>
+☐ Le feu est fixé sur : <label><input type="checkbox"> Un poteau</label> <label><input type="checkbox"> Un câble suspendu</label> <label><input type="checkbox"> Autre</label>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> CHRONOMÉTRAGE</h4>
+
+<div class="astuce">
+💡 <strong>Matériel nécessaire :</strong> Votre téléphone (fonction chronomètre)<br>
+💡 <strong>Astuce :</strong> Observez 2-3 cycles complets et faites une moyenne pour être plus précis !
+</div>
+
+<div class="checklist">
+<strong>⏱️ Mesurez les durées :</strong><br><br>
+
+<strong>Essai 1 :</strong><br>
+• Feu VERT : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ORANGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ROUGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br><br>
+
+<strong>Essai 2 :</strong><br>
+• Feu VERT : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ORANGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ROUGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br><br>
+
+<strong>📊 MOYENNE (addition des 2 essais ÷ 2) :</strong><br>
+• Feu VERT : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ORANGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br>
+• Feu ROUGE : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes<br><br>
+
+• Durée TOTALE d'un cycle complet : <input type="text" style="width: 100px;" placeholder="__ secondes"> secondes
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> ANALYSE DES COULEURS</h4>
+
+<strong>Pourquoi utilise-t-on ces 3 couleurs précises ?</strong><br><br>
+
+<strong>🔴 ROUGE - Pourquoi cette couleur pour "STOP" ?</strong><br>
+<textarea rows="3" placeholder="Réfléchissez et expliquez... (Indice : danger, visible de loin...)"></textarea>
+
+<strong>🟠 ORANGE - Pourquoi cette couleur entre le vert et le rouge ?</strong><br>
+<textarea rows="3" placeholder="Réfléchissez et expliquez... (Indice : transition, préparation...)"></textarea>
+
+<strong>🟢 VERT - Pourquoi cette couleur pour "PASSEZ" ?</strong><br>
+<textarea rows="3" placeholder="Réfléchissez et expliquez... (Indice : positif, sécurité...)"></textarea>
+
+<strong>🤔 Que se passerait-il si on utilisait seulement 2 couleurs (rouge et vert) ?</strong><br>
+<textarea rows="4" placeholder="Imaginez les conséquences... (Indice : freinage brutal, accidents...)"></textarea>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> SÉCURITÉ ET ACCESSIBILITÉ</h4>
+
+<div class="checklist">
+<strong>🔍 Observez bien le carrefour :</strong><br><br>
+
+☐ Où sont placés les feux pour être bien visibles ?<br>
+<input type="text" placeholder="Exemple : En hauteur, de chaque côté du carrefour..."><br><br>
+
+☐ Y a-t-il un feu spécial pour les piétons ? <label><input type="checkbox"> OUI</label> <label><input type="checkbox"> NON</label><br><br>
+
+☐ Si OUI, comment fonctionne-t-il ?<br>
+<textarea rows="2" placeholder="Bonhomme vert/rouge, bouton à appuyer..."></textarea>
+
+☐ Y a-t-il un signal sonore pour les personnes malvoyantes ? <label><input type="checkbox"> OUI</label> <label><input type="checkbox"> NON</label><br><br>
+
+☐ Y a-t-il un bouton pour que les piétons demandent le passage ? <label><input type="checkbox"> OUI</label> <label><input type="checkbox"> NON</label><br><br>
+
+☐ Combien de mètres AVANT le carrefour peut-on voir le feu ?<br>
+<input type="text" style="width: 200px;" placeholder="Essayez d'estimer..."> mètres environ<br><br>
+
+☐ Le feu est-il bien visible la NUIT ? <label><input type="checkbox"> OUI</label> <label><input type="checkbox"> NON</label><br><br>
+
+☐ Y a-t-il des panneaux qui complètent les feux ?<br>
+<textarea rows="2" placeholder="Exemple : panneau STOP, flèches de direction..."></textarea>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">5</span> QUESTIONS D'ANALYSE</h4>
+
+<strong>1️⃣ D'après vous, combien coûte un feu tricolore complet ?</strong><br>
+<label><input type="radio" name="cout"> Moins de 500€</label><br>
+<label><input type="radio" name="cout"> Entre 500€ et 2000€</label><br>
+<label><input type="radio" name="cout"> Entre 2000€ et 5000€</label><br>
+<label><input type="radio" name="cout"> Plus de 5000€</label><br><br>
+
+<strong>2️⃣ Combien de temps peut fonctionner un feu tricolore moderne (avec LEDs) ?</strong><br>
+<label><input type="radio" name="duree"> 1-2 ans</label><br>
+<label><input type="radio" name="duree"> 3-5 ans</label><br>
+<label><input type="radio" name="duree"> 10-15 ans</label><br>
+<label><input type="radio" name="duree"> Plus de 20 ans</label><br><br>
+
+<strong>3️⃣ Que se passe-t-il en cas de panne d'électricité ?</strong><br>
+<textarea rows="3" placeholder="Réfléchissez... Comment les gens doivent-ils se comporter ?"></textarea>
+
+<strong>4️⃣ Pourquoi a-t-on remplacé les vieilles ampoules par des LEDs ?</strong><br>
+<textarea rows="3" placeholder="Donnez au moins 3 raisons..."></textarea>
+</div>
+
+</div>
+
+<h2>🎨 ACTIVITÉ 2 : Le Diagramme Pieuvre</h2>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #6a1b9a;">🕷️ Créer votre propre diagramme</h3>
+
+<div class="encadre">
+<strong>📚 Qu'est-ce qu'un diagramme pieuvre ?</strong><br><br>
+
+C'est un outil graphique qui représente :<br>
+• Le système étudié au centre (comme le corps de la pieuvre)<br>
+• Les éléments extérieurs tout autour (milieu extérieur)<br>
+• Les liens entre eux (comme les tentacules de la pieuvre)<br><br>
+
+<strong>Types de fonctions :</strong><br>
+• <strong>FP (Fonction Principale) :</strong> Relie 2 éléments extérieurs EN PASSANT par le système<br>
+• <strong>FC (Fonction Contrainte) :</strong> Relie 1 élément extérieur AU système directement
+</div>
+
+<div class="etape">
+<h4>✏️ EXERCICE : Complétez le diagramme pieuvre</h4>
+
+<strong>Sur une feuille A4, dessinez le diagramme et complétez :</strong><br><br>
+
+<div style="border: 3px solid #9c27b0; padding: 20px; background: #fafafa; margin: 15px 0;">
+<pre style="font-size: 1.1em; font-family: Arial;">
+        Énergie électrique
+              │
+              │ FP1: _______________
+              ↓
+Utilisateurs ←─────→ [FEU TRICOLORE] 
+                          │
+              FP2: ______ │ _________
+                          ↓
+                    Intersection
+                    
+                    
+         Environnement
+              │
+              │ FC2: _______________
+              ↓
+        [FEU TRICOLORE]
+</pre>
+</div>
+
+<strong>À compléter :</strong><br>
+• FP1 : Quelle transformation fait le feu avec l'électricité ?<br>
+• FP2 : Que fait le feu pour les utilisateurs et l'intersection ?<br>
+• FC2 : Quelle contrainte impose l'environnement ?<br><br>
+
+<div class="checklist">
+<strong>Questions pour vous aider :</strong><br><br>
+☐ Qui utilise le feu tricolore ? (listez tous les utilisateurs)<br>
+☐ De quoi a-t-il besoin pour fonctionner ? (énergie, information...)<br>
+☐ Sur quoi agit-il ? (qu'est-ce qu'il contrôle ?)<br>
+☐ Quelles contraintes doit-il supporter ? (météo, température...)
+</div>
+</div>
+</div>
+
+<h2>📺 VIDÉOS RECOMMANDÉES</h2>
+
+<div class="video-box">
+<h3 style="margin-top: 0;">🎬 À regarder pour approfondir :</h3>
+
+<div class="etape">
+<h4>Vidéo 1 : "C'est pas sorcier - La sécurité routière"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"C'est pas sorcier sécurité routière feux tricolores"</em><br>
+<strong>⏱️ Durée :</strong> Regarder les 5 premières minutes (partie sur les feux)<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• L'histoire des feux tricolores<br>
+• Pourquoi on a choisi ces couleurs<br>
+• Comment fonctionnait les premiers feux (manuels !)<br>
+• L'évolution vers les feux automatiques
+</div>
+
+<div class="etape">
+<h4>Vidéo 2 : "Comment fonctionne un feu tricolore moderne ?"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"fonctionnement feu tricolore technique"</em><br>
+<strong>⏱️ Durée :</strong> 3-5 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Les capteurs sous la route<br>
+• Comment les feux se synchronisent entre eux<br>
+• La différence entre feux fixes et feux adaptatifs
+</div>
+
+<div class="etape">
+<h4>Vidéo 3 : "L'analyse fonctionnelle - Cours de techno"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"analyse fonctionnelle bête à cornes diagramme pieuvre"</em><br>
+<strong>⏱️ Durée :</strong> 5-8 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Comment faire une bête à cornes<br>
+• Comment dessiner un diagramme pieuvre<br>
+• La différence entre FP et FC
+</div>
+</div>
+
+<h2>💡 QUIZ DE FIN DE SÉANCE</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">✅ Testez vos connaissances !</h3>
+
+<div class="etape">
+<strong>Question 1 :</strong> Qu'est-ce qu'un système technique ?<br>
+<label><input type="radio" name="q1"> Un seul composant électronique</label><br>
+<label><input type="radio" name="q1"> Un ensemble d'éléments qui travaillent ensemble</label><br>
+<label><input type="radio" name="q1"> Un logiciel informatique</label><br>
+<label><input type="radio" name="q1"> Un appareil qui fonctionne tout seul</label>
+</div>
+
+<div class="etape">
+<strong>Question 2 :</strong> Quelle est la fonction d'usage d'un feu tricolore ?<br>
+<label><input type="radio" name="q2"> Décorer les rues</label><br>
+<label><input type="radio" name="q2"> Réguler la circulation</label><br>
+<label><input type="radio" name="q2"> Éclairer la route</label><br>
+<label><input type="radio" name="q2"> Indiquer les directions</label>
+</div>
+
+<div class="etape">
+<strong>Question 3 :</strong> Quelle fonction technique n'est PAS assurée par le feu ?<br>
+<label><input type="radio" name="q3"> Gérer le temps</label><br>
+<label><input type="radio" name="q3"> Allumer des LEDs</label><br>
+<label><input type="radio" name="q3"> Laver les voitures</label><br>
+<label><input type="radio" name="q3"> Résister à la pluie</label>
+</div>
+
+<div class="etape">
+<strong>Question 4 :</strong> Pourquoi y a-t-il 3 couleurs et pas seulement 2 ?<br>
+<label><input type="radio" name="q4"> Pour faire joli</label><br>
+<label><input type="radio" name="q4"> Pour avoir une transition en douceur</label><br>
+<label><input type="radio" name="q4"> Parce que c'est obligatoire par la loi</label><br>
+<label><input type="radio" name="q4"> Pour consommer plus d'énergie</label>
+</div>
+
+<div class="etape">
+<strong>Question 5 :</strong> Sur un diagramme pieuvre, que signifie "FP" ?<br>
+<label><input type="radio" name="q5"> Fonction Partielle</label><br>
+<label><input type="radio" name="q5"> Fonction Principale</label><br>
+<label><input type="radio" name="q5"> Fonction Publique</label><br>
+<label><input type="radio" name="q5"> Fonction Programmée</label>
+</div>
+
+<div class="etape">
+<strong>Question 6 :</strong> Pourquoi a-t-on remplacé les ampoules par des LEDs ?<br>
+<label><input type="checkbox"> Elles consomment moins d'énergie</label><br>
+<label><input type="checkbox"> Elles durent plus longtemps</label><br>
+<label><input type="checkbox"> Elles sont plus lumineuses</label><br>
+<label><input type="checkbox"> Elles coûtent moins cher à fabriquer</label><br>
+<label><input type="checkbox"> Elles résistent mieux aux chocs</label>
+</div>
+
+<div class="etape">
+<strong>Question 7 :</strong> Citez 2 utilisateurs différents d'un feu tricolore :<br>
+1. <input type="text" style="width: 300px;" placeholder="Exemple : Les automobilistes"><br>
+2. <input type="text" style="width: 300px;" placeholder="Votre réponse...">
+</div>
+
+<div class="etape">
+<strong>Question 8 :</strong> Que doit faire un conducteur quand le feu passe à l'orange ?<br>
+<textarea rows="3" placeholder="Expliquez avec vos propres mots..."></textarea>
+</div>
+</div>
+
+<h2>📚 CE QU'IL FAUT RETENIR DE CETTE SÉANCE</h2>
+
+<div class="important">
+<h3 style="margin-top: 0;">✨ Les 10 points essentiels :</h3>
+
+<table>
+<tr><th style="width: 5%;">N°</th><th>Point clé à retenir</th></tr>
+<tr><td>1</td><td>Un <strong>système technique</strong> = ensemble d'éléments qui travaillent ensemble</td></tr>
+<tr><td>2</td><td>Le <strong>besoin</strong> = le problème à résoudre (POURQUOI l'objet existe)</td></tr>
+<tr><td>3</td><td>La <strong>fonction d'usage</strong> = le service rendu (À QUOI ça sert)</td></tr>
+<tr><td>4</td><td>Les <strong>fonctions techniques</strong> = les actions pour rendre ce service (COMMENT)</td></tr>
+<tr><td>5</td><td>Le feu tricolore répond au besoin de <strong>sécuriser la circulation</strong></td></tr>
+<tr><td>6</td><td>Les 3 couleurs ont chacune un rôle : Rouge=STOP, Orange=ATTENTION, Vert=PASSEZ</td></tr>
+<tr><td>7</td><td>L'orange est indispensable pour éviter les <strong>freinages brutaux</strong></td></tr>
+<tr><td>8</td><td>Le <strong>diagramme pieuvre</strong> montre les liens entre le système et son environnement</td></tr>
+<tr><td>9</td><td><strong>FP</strong> = Fonction Principale | <strong>FC</strong> = Fonction Contrainte</td></tr>
+<tr><td>10</td><td>Les LEDs ont remplacé les ampoules : plus économiques, plus durables, plus lumineuses</td></tr>
+</table>
+</div>
+
+<div class="attention">
+<h3 style="margin-top: 0;">📝 POUR LA PROCHAINE SÉANCE :</h3>
+
+✅ <strong>À RENDRE :</strong> Votre fiche d'observation complétée<br>
+✅ <strong>À APPORTER :</strong> Votre diagramme pieuvre dessiné<br>
+✅ <strong>À REGARDER :</strong> Au moins 1 des 3 vidéos recommandées<br>
+✅ <strong>À RÉVISER :</strong> Les 4 définitions (système, besoin, fonction d'usage, fonctions techniques)<br><br>
+
+<strong>BONUS :</strong> 📸 Si vous avez pris une photo d'un feu, apportez-la !
+</div>
+
+<div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #0a3d62, #1e6091); color: white; border-radius: 12px;">
+<h2 style="color: white; border: none; margin: 0;">🎉 Bravo ! Séance 1 terminée !</h2>
+<p style="font-size: 1.2em; margin: 15px 0 0 0;">Vous savez maintenant analyser un objet technique comme un ingénieur !</p>
+<p style="font-size: 1em; margin: 10px 0 0 0;">Prochaine séance : Création du Cahier des Charges 📋</p>
+</div>
+
+</div>
+
+</body>
+</html>

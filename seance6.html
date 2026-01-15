@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 SÉANCE 6 - Défis et Améliorations</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff3e0, #ffe0b2);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #e65100 0%, #ff6f00 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #bf360c; border-bottom: 4px solid #ff6f00; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #d84315; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #ff6f00; padding-left: 20px; background: linear-gradient(90deg, #fff3e0, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #e64a19; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4caf50;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.defi-box {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    border-left: 10px solid #ff6f00;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.defi-header {
+    background: linear-gradient(135deg, #ff6f00, #ff9800);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.niveau {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin: 5px;
+}
+.niveau-facile { background-color: #4caf50; color: white; }
+.niveau-moyen { background-color: #ff9800; color: white; }
+.niveau-difficile { background-color: #f44336; color: white; }
+.encadre {
+    background: linear-gradient(135deg, #e1f5fe, #b3e5fc);
+    padding: 30px;
+    border-left: 10px solid #03a9f4;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.bloc-programme {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #9c27b0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #e8f5e9;
+    padding: 20px;
+    border-left: 6px solid #4caf50;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.etape {
+    background: white;
+    border: 4px solid #ff6f00;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #ff6f00;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 45px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.3em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #ff6f00;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #fff3e0; }
+tr:hover { background-color: #ffe0b2; }
+.schema {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #9c27b0;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+.bloc-visual {
+    background: white;
+    border: 3px solid #666;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 15px 5px;
+    display: inline-block;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    font-size: 1.05em;
+}
+.bloc-orange { background-color: #ff9800; color: white; }
+.bloc-bleu { background-color: #2196F3; color: white; }
+.bloc-violet { background-color: #9c27b0; color: white; }
+.bloc-vert { background-color: #4caf50; color: white; }
+.bloc-rouge { background-color: #f44336; color: white; }
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 2px solid #8bc34a;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+.materiel-box {
+    background: #e3f2fd;
+    border: 3px solid #2196f3;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+.points-box {
+    background: linear-gradient(135deg, #fff9c4, #fff59d);
+    border: 3px solid #fbc02d;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>🚀 SÉANCE 6</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Défis et Améliorations</h2>
+<p style="font-size: 1.3em; margin: 0;">⏱️ Durée : 1h30 | Devenez des experts !</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #2e7d32; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Ajouter un <strong>BOUTON PIÉTON</strong> avec une condition SI<br>
+✅ Intégrer un <strong>BUZZER SONORE</strong><br>
+✅ Créer des <strong>DURÉES VARIABLES</strong> (mode jour/nuit)<br>
+✅ Utiliser des <strong>VARIABLES</strong> dans vos programmes<br>
+✅ Combiner plusieurs fonctionnalités<br>
+✅ Être <strong>CRÉATIF</strong> et proposer vos propres idées !<br><br>
+<strong>🎉 EN RÉSUMÉ :</strong> Transformer votre feu basique en feu INTELLIGENT ! 🧠
+</div>
+
+<div class="attention">
+<h3 style="margin-top: 0;">📋 SYSTÈME DE POINTS BONUS</h3>
+
+<div class="points-box">
+<strong>🏆 DÉFI 1 : Bouton piéton</strong> = +6 points<br>
+<strong>🔊 DÉFI 2 : Buzzer sonore</strong> = +7 points<br>
+<strong>⏰ DÉFI 3 : Durées variables</strong> = +7 points<br><br>
+<strong>TOTAL POSSIBLE : +20 points !</strong>
+</div>
+
+<div class="important">
+<strong>Règles :</strong><br>
+• Vous pouvez choisir 1, 2 ou les 3 défis<br>
+• Chaque défi doit être FONCTIONNEL pour obtenir les points<br>
+• Le professeur validera chaque défi<br>
+• Les points s'ajoutent à votre note du projet
+</div>
+</div>
+
+<h2>🎮 DÉFI 1 : Ajouter un BOUTON PIÉTON (6 points)</h2>
+
+<div class="defi-box">
+<div class="defi-header">
+<h3 style="margin: 0; color: white; border: none; background: none; padding: 0;">🚶 BOUTON PIÉTON INTERACTIF</h3>
+<span class="niveau niveau-facile">★☆☆ FACILE</span>
+<div class="points-box" style="margin-top: 15px; background: rgba(255,255,255,0.3);">
+Valeur : 6 points | Temps estimé : 30-40 minutes
+</div>
+</div>
+
+<h4>📖 Principe du défi :</h4>
+<div class="encadre">
+<strong>Objectif :</strong> Ajouter un bouton qui permet aux piétons de demander le passage.<br>
+Quand on appuie sur le bouton, le feu passe plus rapidement au rouge pour laisser traverser les piétons.<br><br>
+
+<strong>Fonctionnement attendu :</strong><br>
+• En temps normal : cycle classique (Vert 3s → Orange 1s → Rouge 3s)<br>
+• Si bouton pressé pendant le vert : passe rapidement à l'orange puis rouge prolongé<br>
+• Rouge prolongé : 8 secondes au lieu de 3 (temps de traversée piétons)
+</div>
+
+<h4>🛠️ Matériel supplémentaire nécessaire :</h4>
+<div class="materiel-box">
+<table>
+<tr><th>Composant</th><th>Quantité</th><th>Rôle</th></tr>
+<tr><td>Bouton poussoir (push button)</td><td>1</td><td>Demande de passage piéton</td></tr>
+<tr><td>Fils de connexion</td><td>2</td><td>Connecter le bouton</td></tr>
+</table>
+
+<div class="attention" style="margin-top: 15px;">
+<strong>⚠️ Note :</strong> Le bouton se connecte directement à l'Arduino (pas besoin de résistance externe, on utilise la résistance interne INPUT_PULLUP)
+</div>
+</div>
+
+<h4>🔌 ÉTAPE 1 : Montage électronique du bouton</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Comprendre le bouton poussoir</h4>
+
+<div class="schema">
+<strong>ANATOMIE D'UN BOUTON POUSSOIR</strong><br><br>
+<pre>
+     Vue de dessus              Vue de profil
+     
+    ┌───────────┐              ┌────────┐
+    │  1     2  │              │  ____  │
+    │           │              │ │    │ │ ← Bouton à presser
+    │  ●     ●  │              │ └────┘ │
+    │           │              ├────────┤
+    │  ●     ●  │              │ ══  ══ │ ← 4 pattes
+    │           │              └────────┘
+    │  3     4  │
+    └───────────┘
+
+<strong>FONCTIONNEMENT :</strong>
+
+• Bouton NON pressé : Pattes 1-2 déconnectées de 3-4
+• Bouton PRESSÉ : Toutes les pattes sont reliées ensemble
+
+<strong>CONNEXIONS pour notre projet :</strong>
+
+• Patte 1 → Pin 2 de l'Arduino (lecture du bouton)
+• Patte 3 → GND (masse)
+• Pattes 2 et 4 → Non utilisées
+
+Quand on appuie : Pin 2 est reliée à GND → Arduino lit LOW
+Quand on relâche : Pin 2 est en l'air → Arduino lit HIGH (grâce à INPUT_PULLUP)
+</pre>
+</div>
+
+<div class="important">
+<strong>🔑 Point clé :</strong><br>
+On utilise <strong>INPUT_PULLUP</strong> qui active une résistance interne dans l'Arduino.<br>
+Cela évite d'ajouter une résistance externe !<br><br>
+• Bouton NON pressé : Arduino lit HIGH<br>
+• Bouton PRESSÉ : Arduino lit LOW (inversé !)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Insérer le bouton sur le breadboard</h4>
+
+<div class="checklist">
+<strong>📍 INSTRUCTIONS DE MONTAGE :</strong><br><br>
+
+☐ DÉBRANCHEZ l'Arduino (USB déconnecté)<br>
+☐ Placez le bouton sur une zone libre du breadboard<br>
+☐ Le bouton doit être à CHEVAL sur la rainure centrale<br>
+☐ Enfoncez doucement jusqu'à ce qu'il soit stable<br><br>
+
+<strong>Connexions :</strong><br>
+☐ Prenez un fil : reliez une patte du bouton → <strong>Pin 2</strong> de l'Arduino<br>
+☐ Prenez un 2ème fil : reliez la patte opposée → <strong>ligne GND (-)</strong> du breadboard<br>
+☐ Vérifiez que la ligne GND est bien reliée au GND de l'Arduino<br><br>
+
+☐ Validation prof obligatoire avant de continuer
+</div>
+
+<div class="astuce">
+💡 <strong>Position conseillée :</strong><br>
+Placez le bouton en HAUT du breadboard, loin des LEDs, pour ne pas toucher les autres composants par erreur.
+</div>
+</div>
+
+<h4>💻 ÉTAPE 2 : Programmation par BLOCS</h4>
+
+<div class="bloc-programme">
+<h4 style="margin-top: 0; color: #6a1b9a;">🧩 Modification du programme</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Créer une variable pour le bouton</h4>
+
+<div class="encadre">
+<strong>Dans Tinkercad :</strong><br><br>
+
+1. Catégorie <strong>🟢 VARIABLES</strong><br>
+2. Cliquez sur <strong>"Create variable"</strong><br>
+3. Nommez-la : <strong>"boutonAppuye"</strong><br>
+4. Une nouvelle variable apparaît dans la liste
+</div>
+
+<div class="bloc-visual bloc-vert">
+Create variable "boutonAppuye"
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Lire l'état du bouton</h4>
+
+<div class="encadre">
+<strong>Au DÉBUT de la boucle Forever, ajoutez :</strong><br><br>
+
+Catégorie <strong>🟢 VARIABLES</strong> :<br>
+</div>
+
+<div class="bloc-visual bloc-vert">
+Set "boutonAppuye" to <span style="background: #2196F3; padding: 5px; border-radius: 3px;">read digital pin 2</span>
+</div>
+
+<div class="important">
+<strong>Explication :</strong><br>
+• On lit l'état de la pin 2 (où est branché le bouton)<br>
+• On stocke le résultat dans la variable "boutonAppuye"<br>
+• Cette variable contiendra HIGH (non pressé) ou LOW (pressé)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> Ajouter la condition SI</h4>
+
+<div class="encadre">
+<strong>APRÈS avoir allumé le feu VERT, ajoutez :</strong><br><br>
+
+Catégorie <strong>🟣 CONTROL</strong> :
+</div>
+
+<div class="schema">
+<pre style="font-size: 1.1em;">
+┌─────────────────────────────────────────────┐
+│ IF boutonAppuye == LOW                      │
+│ ┌─────────────────────────────────────────┐ │
+│ │  THEN (Alors) :                         │ │
+│ │                                         │ │
+│ │  • Mettre TOUTES les LEDs en LOW       │ │
+│ │  • Attendre 0.5 secondes               │ │
+│ │  • Allumer LED ORANGE (pin 12 HIGH)    │ │
+│ │  • Attendre 1 seconde                  │ │
+│ │  • Allumer LED ROUGE (pin 13 HIGH)     │ │
+│ │  • Autres LEDs en LOW                  │ │
+│ │  • Attendre 8 secondes (temps piétons) │ │
+│ │                                         │ │
+│ │  → Puis sortir de la boucle            │ │
+│ └─────────────────────────────────────────┘ │
+│                                             │
+│ ELSE (Sinon) :                              │
+│ ┌─────────────────────────────────────────┐ │
+│ │  → Continuer le cycle normal           │ │
+│ │  → Attendre 3 secondes (vert normal)   │ │
+│ └─────────────────────────────────────────┘ │
+└─────────────────────────────────────────────┘
+</pre>
+</div>
+
+<div class="important">
+<strong>⚠️ POINT CRUCIAL :</strong><br>
+Le bloc IF-THEN-ELSE doit être placé JUSTE APRÈS avoir allumé le feu vert !<br>
+Si le bouton est pressé pendant le vert, on saute directement au rouge prolongé.<br>
+Sinon, on continue normalement.
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> Structure complète du programme modifié</h4>
+
+<div class="schema">
+<pre style="font-size: 0.95em;">
+╔════════════════════════════════════════════════╗
+║  FOREVER (Boucle infinie)                      ║
+╠════════════════════════════════════════════════╣
+║                                                ║
+║  1. Set boutonAppuye = read digital pin 2     ║
+║                                                ║
+║  2. 🟢 PHASE VERTE                            ║
+║     • Pin 11 HIGH (vert ON)                   ║
+║     • Pin 12 LOW  (orange OFF)                ║
+║     • Pin 13 LOW  (rouge OFF)                 ║
+║                                                ║
+║  3. ❓ SI boutonAppuye == LOW (pressé)        ║
+║     ┌────────────────────────────────────┐    ║
+║     │ ALORS (passage piéton) :           │    ║
+║     │  • Wait 0.5 s                      │    ║
+║     │  • Pin 12 HIGH (orange)            │    ║
+║     │  • Autres LOW                      │    ║
+║     │  • Wait 1 s                        │    ║
+║     │  • Pin 13 HIGH (rouge)             │    ║
+║     │  • Autres LOW                      │    ║
+║     │  • Wait 8 s (piétons traversent)  │    ║
+║     └────────────────────────────────────┘    ║
+║     SINON (cycle normal) :                    ║
+║     ┌────────────────────────────────────┐    ║
+║     │  • Wait 3 s                        │    ║
+║     │  • Phase ORANGE normale            │    ║
+║     │  • Phase ROUGE normale             │    ║
+║     └────────────────────────────────────┘    ║
+║                                                ║
+║  ↻ Retour au début                            ║
+╚════════════════════════════════════════════════╝
+</pre>
+</div>
+</div>
+</div>
+
+<h4>🧪 ÉTAPE 3 : Tests et validation</h4>
+
+<div class="checklist">
+<strong>✅ TESTS À EFFECTUER :</strong><br><br>
+
+<strong>Test 1 : Sans appuyer sur le bouton</strong><br>
+☐ Le feu fonctionne normalement (cycle de 7 secondes)<br>
+☐ Vert 3s → Orange 1s → Rouge 3s<br><br>
+
+<strong>Test 2 : Appuyer pendant le feu VERT</strong><br>
+☐ Le feu passe rapidement à l'orange (0.5s après)<br>
+☐ Puis passe au rouge<br>
+☐ Rouge reste allumé 8 secondes (au lieu de 3)<br>
+☐ Puis recommence au vert<br><br>
+
+<strong>Test 3 : Appuyer pendant l'orange ou le rouge</strong><br>
+☐ Rien ne se passe (normal, on lit le bouton seulement pendant le vert)<br><br>
+
+<strong>Test 4 : Appuyer plusieurs fois</strong><br>
+☐ Chaque appui pendant le vert déclenche le passage piéton<br>
+☐ Le système reste stable<br><br>
+
+☐ Validation finale par le professeur → <strong>+6 POINTS !</strong> 🎉
+</div>
+
+<div class="astuce">
+💡 <strong>Amélioration possible :</strong><br>
+Ajoutez un petit délai (0.2s) après la lecture du bouton pour éviter les "rebonds" (le bouton lu plusieurs fois rapidement).
+</div>
+</div>
+
+<h2>🔊 DÉFI 2 : Ajouter un BUZZER SONORE (7 points)</h2>
+
+<div class="defi-box">
+<div class="defi-header">
+<h3 style="margin: 0; color: white; border: none; background: none; padding: 0;">🎵 SIGNAL SONORE pour MALVOYANTS</h3>
+<span class="niveau niveau-moyen">★★☆ MOYEN</span>
+<div class="points-box" style="margin-top: 15px; background: rgba(255,255,255,0.3);">
+Valeur : 7 points | Temps estimé : 40-50 minutes
+</div>
+</div>
+
+<h4>📖 Principe du défi :</h4>
+<div class="encadre">
+<strong>Objectif :</strong> Ajouter un signal sonore pendant le feu vert pour aider les personnes malvoyantes.<br>
+Le buzzer émet des "bips" réguliers quand le feu est vert = signal que les piétons peuvent traverser.<br><br>
+
+<strong>Fonctionnement attendu :</strong><br>
+• Feu VERT : Bip-bip-bip réguliers (3 bips pendant les 3 secondes)<br>
+• Feu ORANGE : Silence<br>
+• Feu ROUGE : Silence
+</div>
+
+<h4>🛠️ Matériel supplémentaire :</h4>
+<div class="materiel-box">
+<table>
+<tr><th>Composant</th><th>Quantité</th><th>Rôle</th></tr>
+<tr><td>Buzzer passif ou actif</td><td>1</td><td>Émettre des sons</td></tr>
+<tr><td>Fils de connexion</td><td>2</td><td>Connecter le buzzer</td></tr>
+</table>
+
+<div class="important" style="margin-top: 15px;">
+<strong>📌 Différence Buzzer actif vs passif :</strong><br>
+• <strong>Actif :</strong> Émet UN seul son quand alimenté (plus simple)<br>
+• <strong>Passif :</strong> Peut émettre différentes fréquences (plus flexible)<br>
+→ Les deux fonctionnent pour notre projet !
+</div>
+</div>
+
+<h4>🔌 ÉTAPE 1 : Montage du buzzer</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Identifier les pattes du buzzer</h4>
+
+<div class="schema">
+<pre>
+   BUZZER (vue de dessus)
+   
+      ╭─────╮
+     │   +  │  ← Marquage + (pôle positif)
+     │      │
+     │   ━  │  ← Marquage - ou rien (négatif)
+      ╰──┬──╯
+         │ │
+    LONG │ │ COURT  (comme une LED !)
+     (+) │ │ (-)
+   
+<strong>CONNEXIONS :</strong>
+
+Patte LONGUE (+) → Pin 8 de l'Arduino
+Patte COURTE (-) → GND (ligne bleue du breadboard)
+
+Si pas de marquage visible :
+→ La patte la plus LONGUE = (+)
+→ La patte la plus COURTE = (-)
+</pre>
+</div>
+
+<div class="checklist">
+<strong>📍 MONTAGE :</strong><br><br>
+
+☐ DÉBRANCHEZ l'Arduino<br>
+☐ Insérez le buzzer sur le breadboard (zone libre)<br>
+☐ Patte (+) dans une ligne<br>
+☐ Patte (-) dans une autre ligne<br>
+☐ Reliez la patte (+) → <strong>Pin 8</strong> Arduino<br>
+☐ Reliez la patte (-) → <strong>ligne GND</strong> du breadboard<br>
+☐ Validation prof
+</div>
+</div>
+
+<h4>💻 ÉTAPE 2 : Programmation du buzzer par BLOCS</h4>
+
+<div class="bloc-programme">
+<h4 style="margin-top: 0; color: #6a1b9a;">🎵 Faire sonner le buzzer</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Principe du son</h4>
+
+<div class="encadre">
+Pour faire un "bip", on doit :<br>
+1. Allumer le buzzer (pin 8 HIGH) pendant un court instant<br>
+2. L'éteindre (pin 8 LOW) pendant un court instant<br>
+3. Répéter pour faire plusieurs bips<br><br>
+
+<strong>Pour notre feu VERT (3 secondes) :</strong><br>
+• On veut 3 bips<br>
+• Chaque bip dure environ 1 seconde au total<br>
+• 0.2s ON + 0.8s OFF = 1 seconde par bip
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Modifier la phase VERTE</h4>
+
+<div class="encadre">
+<strong>REMPLACEZ le "Wait 3 seconds" de la phase verte par :</strong>
+</div>
+
+<div class="schema">
+<pre style="font-size: 1.05em;">
+┌────────────────────────────────────────────┐
+│  RÉPÉTER 3 FOIS :                          │
+│  ┌──────────────────────────────────────┐  │
+│  │                                      │  │
+│  │  1. Set pin 8 to HIGH (buzzer ON)   │  │
+│  │  2. Wait 0.2 seconds                │  │
+│  │  3. Set pin 8 to LOW (buzzer OFF)   │  │
+│  │  4. Wait 0.8 seconds                │  │
+│  │                                      │  │
+│  │  → Total : 1 seconde par bip        │  │
+│  └──────────────────────────────────────┘  │
+│                                            │
+│  3 bips × 1 seconde = 3 secondes totales  │
+└────────────────────────────────────────────┘
+</pre>
+</div>
+
+<div class="bloc-visual bloc-violet" style="display: block; width: 400px; margin: 15px auto;">
+Repeat 3 times<br>
+<div style="margin-left: 20px; margin-top: 10px; padding: 15px; background: rgba(255,255,255,0.3); border-radius: 5px;">
+<div class="bloc-visual bloc-orange" style="margin: 5px;">Set pin 8 to HIGH</div>
+<div class="bloc-visual bloc-violet" style="margin: 5px;">Wait 0.2 seconds</div>
+<div class="bloc-visual bloc-orange" style="margin: 5px;">Set pin 8 to LOW</div>
+<div class="bloc-visual bloc-violet" style="margin: 5px;">Wait 0.8 seconds</div>
+</div>
+</div>
+
+<div class="important">
+<strong>⚠️ POINT IMPORTANT :</strong><br>
+Cette boucle "Repeat 3 times" REMPLACE le "Wait 3 seconds" de la phase verte !<br>
+Résultat : Le feu reste vert ET fait 3 bips pendant 3 secondes au total.
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> Phases ORANGE et ROUGE (silence)</h4>
+
+<div class="encadre">
+<strong>Pour les phases ORANGE et ROUGE :</strong><br>
+• Gardez simplement les "Wait" normaux (1s et 3s)<br>
+• Le buzzer reste éteint (LOW)<br>
+• Pas besoin de code supplémentaire !
+</div>
+
+<div class="astuce">
+💡 <strong>Amélioration optionnelle :</strong><br>
+Vous pouvez ajouter UN bip rapide au moment du passage à l'orange pour signaler le changement :<br>
+• Pin 8 HIGH<br>
+• Wait 0.1 seconds<br>
+• Pin 8 LOW
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> Structure complète avec buzzer</h4>
+
+<div class="schema">
+<pre style="font-size: 0.9em;">
+╔═══════════════════════════════════════════════╗
+║  FOREVER                                      ║
+╠═══════════════════════════════════════════════╣
+║                                               ║
+║  🟢 PHASE VERTE avec BIPS                    ║
+║  • Pin 11 HIGH (LED verte)                   ║
+║  • Pins 12, 13 LOW                           ║
+║  • RÉPÉTER 3 FOIS :                          ║
+║    ├─ Pin 8 HIGH (buzzer ON)                 ║
+║    ├─ Wait 0.2 s                             ║
+║    ├─ Pin 8 LOW (buzzer OFF)                 ║
+║    └─ Wait 0.8 s                             ║
+║                                               ║
+║  🟠 PHASE ORANGE (silence)                   ║
+║  • Pins 11, 13 LOW                           ║
+║  • Pin 12 HIGH (LED orange)                  ║
+║  • Wait 1 s                                  ║
+║                                               ║
+║  🔴 PHASE ROUGE (silence)                    ║
+║  • Pins 11, 12 LOW                           ║
+║  • Pin 13 HIGH (LED rouge)                   ║
+║  • Wait 3 s                                  ║
+║                                               ║
+║  ↻ Retour au début                           ║
+╚═══════════════════════════════════════════════╝
+</pre>
+</div>
+</div>
+</div>
+
+<h4>🧪 ÉTAPE 3 : Tests et validation</h4>
+
+<div class="checklist">
+<strong>✅ TESTS À EFFECTUER :</strong><br><br>
+
+<strong>Test 1 : Feu VERT</strong><br>
+☐ La LED verte s'allume<br>
+☐ On entend 3 bips réguliers (bip...bip...bip)<br>
+☐ Les bips durent environ 3 secondes au total<br>
+☐ Le son n'est pas trop fort ni trop faible<br><br>
+
+<strong>Test 2 : Feu ORANGE</strong><br>
+☐ La LED orange s'allume<br>
+☐ Le buzzer est SILENCIEUX<br>
+☐ Durée : 1 seconde<br><br>
+
+<strong>Test 3 : Feu ROUGE</strong><br>
+☐ La LED rouge s'allume<br>
+☐ Le buzzer reste SILENCIEUX<br>
+☐ Durée : 3 secondes<br><br>
+
+<strong>Test 4 : Cycles multiples</strong><br>
+☐ Le pattern se répète correctement<br>
+☐ Pas de bug ou de son parasite<br>
+☐ Le buzzer ne reste pas bloqué en ON<br><br>
+
+☐ Validation finale par le professeur → <strong>+7 POINTS !</strong> 🎉
+</div>
+
+<div class="attention">
+<strong>⚠️ Problème fréquent :</strong><br>
+Si le buzzer fait un bruit continu au lieu de bips :<br>
+• Vérifiez que vous avez bien mis "Pin 8 LOW" après chaque "Pin 8 HIGH"<br>
+• Vérifiez que tout est dans la boucle "Repeat 3 times"
+</div>
+</div>
+
+<h2>⏰ DÉFI 3 : DURÉES VARIABLES (7 points)</h2>
+
+<div class="defi-box">
+<div class="defi-header">
+<h3 style="margin: 0; color: white; border: none; background: none; padding: 0;">🌙 MODE JOUR / NUIT avec DURÉES ADAPTÉES</h3>
+<span class="niveau niveau-difficile">★★★ DIFFICILE</span>
+<div class="points-box" style="margin-top: 15px; background: rgba(255,255,255,0.3);">
+Valeur : 7 points | Temps estimé : 50-60 minutes
+</div>
+</div>
+
+<h4>📖 Principe du défi :</h4>
+<div class="encadre">
+<strong>Objectif :</strong> Créer différents modes de fonctionnement selon l'heure ou le trafic.<br>
+Utiliser des VARIABLES pour stocker les durées et un INTERRUPTEUR pour changer de mode.<br><br>
+
+<strong>Modes à créer :</strong><br>
+• <strong>MODE JOUR</strong> (normal) : Vert 5s, Orange 2s, Rouge 5s<br>
+• <strong>MODE NUIT</strong> (rapide) : Vert 3s, Orange 1s, Rouge 3s<br>
+• Un interrupteur permet de basculer entre les deux modes
+</div>
+
+<h4>🛠️ Matériel supplémentaire :</h4>
+<div class="materiel-box">
+<table>
+<tr><th>Composant</th><th>Quantité</th><th>Rôle</th></tr>
+<tr><td>Interrupteur ou 2ème bouton</td><td>1</td><td>Sélection mode Jour/Nuit</td></tr>
+<tr><td>Fils de connexion</td><td>2</td><td>Connecter l'interrupteur</td></tr>
+</table>
+
+<div class="astuce" style="margin-top: 15px;">
+💡 <strong>Alternative sans matériel :</strong><br>
+Si vous n'avez pas d'interrupteur, vous pouvez créer 2 programmes séparés (un pour chaque mode) et les téléverser selon le besoin.
+</div>
+</div>
+
+<h4>🔌 ÉTAPE 1 : Montage de l'interrupteur</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Connexion de l'interrupteur</h4>
+
+<div class="checklist">
+<strong>📍 MONTAGE (similaire au bouton) :</strong><br><br>
+
+☐ DÉBRANCHEZ l'Arduino<br>
+☐ Placez l'interrupteur sur le breadboard<br>
+☐ Patte 1 → <strong>Pin 3</strong> de l'Arduino<br>
+☐ Patte 2 → <strong>GND</strong> (ligne bleue)<br>
+☐ On utilisera aussi INPUT_PULLUP<br><br>
+
+<strong>Fonctionnement :</strong><br>
+• Interrupteur OFF (ouvert) : Pin 3 lit HIGH → MODE JOUR<br>
+• Interrupteur ON (fermé) : Pin 3 lit LOW → MODE NUIT
+</div>
+</div>
+
+<h4>💻 ÉTAPE 2 : Programmation avec VARIABLES</h4>
+
+<div class="bloc-programme">
+<h4 style="margin-top: 0; color: #6a1b9a;">📊 Utiliser des variables pour les durées</h4>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Créer les variables</h4>
+
+<div class="encadre">
+<strong>Dans Tinkercad, catégorie VARIABLES :</strong><br>
+Créez 3 nouvelles variables :
+</div>
+
+<div class="bloc-visual bloc-vert" style="display: block; margin: 10px;">
+Create variable "dureeVert"
+</div>
+<div class="bloc-visual bloc-vert" style="display: block; margin: 10px;">
+Create variable "dureeOrange"
+</div>
+<div class="bloc-visual bloc-vert" style="display: block; margin: 10px;">
+Create variable "dureeRouge"
+</div>
+
+<div class="important">
+<strong>À quoi ça sert ?</strong><br>
+Au lieu d'écrire "Wait 3 seconds" en dur, on écrira "Wait dureeVert seconds".<br>
+Comme ça, on peut changer toutes les durées d'un coup en changeant juste la valeur de la variable !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Lire le mode (interrupteur)</h4>
+
+<div class="encadre">
+<strong>AU DÉBUT de la boucle Forever :</strong>
+</div>
+
+<div class="schema">
+<pre style="font-size: 1.05em;">
+┌─────────────────────────────────────────────┐
+│  1. Lire Pin 3 → variable "modeNuit"        │
+│                                             │
+│  2. SI modeNuit == LOW (interrupteur ON)   │
+│     ┌─────────────────────────────────┐    │
+│     │ ALORS : MODE NUIT               │    │
+│     │  • dureeVert = 3                │    │
+│     │  • dureeOrange = 1              │    │
+│     │  • dureeRouge = 3               │    │
+│     └─────────────────────────────────┘    │
+│     SINON : MODE JOUR                      │
+│     ┌─────────────────────────────────┐    │
+│     │  • dureeVert = 5                │    │
+│     │  • dureeOrange = 2              │    │
+│     │  • dureeRouge = 5               │    │
+│     └─────────────────────────────────┘    │
+│                                             │
+│  3. Utiliser ces variables dans les Wait   │
+└─────────────────────────────────────────────┘
+</pre>
+</div>
+
+<div class="important">
+<strong>🔑 Traduction en blocs :</strong><br><br>
+
+1. Create variable "modeNuit"<br>
+2. Set modeNuit = read digital pin 3<br>
+3. IF modeNuit == LOW<br>
+&nbsp;&nbsp;&nbsp;THEN: Set dureeVert = 3, dureeOrange = 1, dureeRouge = 3<br>
+&nbsp;&nbsp;&nbsp;ELSE: Set dureeVert = 5, dureeOrange = 2, dureeRouge = 5<br>
+4. Dans les phases, remplacer les "Wait X" par "Wait [variable]"
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> Modifier les phases pour utiliser les variables</h4>
+
+<div class="encadre">
+<strong>PHASE VERTE :</strong><br>
+Au lieu de "Wait 3 seconds"<br>
+Utilisez : <strong>"Wait [dureeVert] seconds"</strong><br><br>
+
+<strong>PHASE ORANGE :</strong><br>
+Au lieu de "Wait 1 seconds"<br>
+Utilisez : <strong>"Wait [dureeOrange] seconds"</strong><br><br>
+
+<strong>PHASE ROUGE :</strong><br>
+Au lieu de "Wait 3 seconds"<br>
+Utilisez : <strong>"Wait [dureeRouge] seconds"</strong>
+</div>
+
+<div class="astuce">
+💡 <strong>Comment insérer une variable dans "Wait" :</strong><br>
+1. Mettez le bloc "Wait __ seconds"<br>
+2. Au lieu de taper un nombre, glissez la variable "dureeVert" dans l'espace<br>
+3. La variable s'insère comme une pièce de puzzle !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> Programme complet avec modes</h4>
+
+<div class="schema">
+<pre style="font-size: 0.85em;">
+╔════════════════════════════════════════════════════╗
+║  FOREVER                                           ║
+╠════════════════════════════════════════════════════╣
+║                                                    ║
+║  📊 INITIALISATION                                ║
+║  • Set modeNuit = read digital pin 3              ║
+║                                                    ║
+║  ❓ SI modeNuit == LOW (MODE NUIT)                ║
+║     ├─ dureeVert = 3                              ║
+║     ├─ dureeOrange = 1                            ║
+║     └─ dureeRouge = 3                             ║
+║  SINON (MODE JOUR)                                ║
+║     ├─ dureeVert = 5                              ║
+║     ├─ dureeOrange = 2                            ║
+║     └─ dureeRouge = 5                             ║
+║                                                    ║
+║  🟢 PHASE VERTE                                   ║
+║  • Pins: 11 HIGH, 12-13 LOW                      ║
+║  • Wait [dureeVert] seconds    ← Variable !       ║
+║                                                    ║
+║  🟠 PHASE ORANGE                                  ║
+║  • Pins: 12 HIGH, 11-13 LOW                      ║
+║  • Wait [dureeOrange] seconds  ← Variable !       ║
+║                                                    ║
+║  🔴 PHASE ROUGE                                   ║
+║  • Pins: 13 HIGH, 11-12 LOW                      ║
+║  • Wait [dureeRouge] seconds   ← Variable !       ║
+║                                                    ║
+║  ↻ Retour au début → Relit l'interrupteur        ║
+╚════════════════════════════════════════════════════╝
+
+<strong>RÉSULTAT :</strong>
+
+Interrupteur OFF (HIGH) → MODE JOUR : 5s-2s-5s (cycle de 12s)
+Interrupteur ON (LOW)   → MODE NUIT : 3s-1s-3s (cycle de 7s)
+</pre>
+</div>
+</div>
+</div>
+
+<h4>🧪 ÉTAPE 3 : Tests et validation</h4>
+
+<div class="checklist">
+<strong>✅ TESTS À EFFECTUER :</strong><br><br>
+
+<strong>Test 1 : MODE JOUR (interrupteur OFF)</strong><br>
+☐ Vert : 5 secondes (comptez ou chronométrez)<br>
+☐ Orange : 2 secondes<br>
+☐ Rouge : 5 secondes<br>
+☐ Cycle total : 12 secondes<br><br>
+
+<strong>Test 2 : MODE NUIT (interrupteur ON)</strong><br>
+☐ Vert : 3 secondes<br>
+☐ Orange : 1 seconde<br>
+☐ Rouge : 3 secondes<br>
+☐ Cycle total : 7 secondes<br><br>
+
+<strong>Test 3 : Changement de mode</strong><br>
+☐ Basculez l'interrupteur pendant que le feu fonctionne<br>
+☐ Le changement prend effet AU PROCHAIN CYCLE<br>
+☐ Pas de bug ou de blocage<br><br>
+
+<strong>Test 4 : Stabilité</strong><br>
+☐ Laissez tourner 2-3 minutes en changeant de mode plusieurs fois<br>
+☐ Le système reste stable<br><br>
+
+☐ Validation finale par le professeur → <strong>+7 POINTS !</strong> 🎉
+</div>
+
+<div class="astuce">
+💡 <strong>Amélioration BONUS :</strong><br>
+Créez un 3ème mode "HEURE DE POINTE" avec d'autres durées :<br>
+• Vert 8s (plus de voitures)<br>
+• Orange 2s<br>
+• Rouge 3s<br><br>
+Utilisez 2 interrupteurs ou 3 boutons pour sélectionner le mode !
+</div>
+</div>
+
+<h2>🏆 COMBINAISONS et PROJETS LIBRES</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🎨 Soyez CRÉATIFS !</h3>
+
+<strong>Vous pouvez combiner les 3 défis :</strong><br>
+• Bouton piéton + Buzzer + Durées variables<br>
+• = Un feu tricolore SUPER COMPLET !<br><br>
+
+<strong>Idées de projets bonus :</strong><br><br>
+
+<div class="exemple">
+<strong>💡 Projet 1 : Carrefour complet</strong><br>
+• 6 LEDs (2 feux tricolores)<br>
+• Quand un feu est vert, l'autre est rouge<br>
+• Synchronisation parfaite<br>
+• Points bonus : +10
+</div>
+
+<div class="exemple">
+<strong>💡 Projet 2 : Feu avec compte à rebours</strong><br>
+• Ajouter un afficheur 7 segments<br>
+• Affiche le temps restant : 5...4...3...2...1...0<br>
+• Points bonus : +12
+</div>
+
+<div class="exemple">
+<strong>💡 Projet 3 : Mode clignotant de nuit</strong><br>
+• Après minuit : orange clignote toutes les 0.5s<br>
+• Les autres feux restent éteints<br>
+• Points bonus : +5
+</div>
+
+<div class="exemple">
+<strong>💡 Projet 4 : Feu intelligent avec capteur</strong><br>
+• Capteur de distance (ultrason) détecte les voitures<br>
+• Si pas de voiture : feu reste vert<br>
+• Si voiture détectée : lance le cycle<br>
+• Points bonus : +15
+</div>
+</div>
+
+<h2>📚 CE QU'IL FAUT RETENIR</h2>
+
+<div class="important">
+<h3 style="margin-top: 0;">✨ Récapitulatif COMPLET du projet :</h3>
+
+<table>
+<tr><th style="width: 30%;">Séance</th><th>Ce que vous avez appris</th></tr>
+<tr><td><strong>Séance 1</strong></td><td>Analyse fonctionnelle, besoin, fonctions, diagramme pieuvre</td></tr>
+<tr><td><strong>Séance 2</strong></td><td>Cahier des charges, SysML, loi d'Ohm, Tinkercad</td></tr>
+<tr><td><strong>Séance 3</strong></td><td>Montage électronique, composants, breadboard, câblage</td></tr>
+<tr><td><strong>Séance 4</strong></td><td>Chaînes d'information et d'énergie, blocs fonctionnels</td></tr>
+<tr><td><strong>Séance 5</strong></td><td>Programmation par BLOCS, algorithme, boucles, test réel</td></tr>
+<tr><td><strong>Séance 6</strong></td><td>Conditions SI, variables, capteurs, créativité !</td></tr>
+</table>
+
+<h3 style="margin-top: 30px;">🎓 Compétences acquises :</h3>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin: 20px 0;">
+<div style="background: #e8f5e9; padding: 15px; border-radius: 8px;">
+<strong>✅ ANALYSE</strong><br>
+Analyser un système technique, identifier ses fonctions
+</div>
+<div style="background: #e3f2fd; padding: 15px; border-radius: 8px;">
+<strong>✅ CONCEPTION</strong><br>
+Créer un cahier des charges, utiliser SysML
+</div>
+<div style="background: #f3e5f5; padding: 15px; border-radius: 8px;">
+<strong>✅ ÉLECTRONIQUE</strong><br>
+Monter un circuit, lire des schémas, calculer
+</div>
+<div style="background: #fff3e0; padding: 15px; border-radius: 8px;">
+<strong>✅ PROGRAMMATION</strong><br>
+Coder par blocs, algorithmes, boucles, conditions
+</div>
+<div style="background: #ffebee; padding: 15px; border-radius: 8px;">
+<strong>✅ DÉPANNAGE</strong><br>
+Identifier et résoudre des problèmes techniques
+</div>
+<div style="background: #e0f2f1; padding: 15px; border-radius: 8px;">
+<strong>✅ CRÉATIVITÉ</strong><br>
+Proposer des améliorations, innover
+</div>
+</div>
+</div>
+
+<div style="text-align: center; margin-top: 50px; padding: 50px; background: linear-gradient(135deg, #e65100, #ff6f00); color: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+<h1 style="color: white; border: none; margin: 0; font-size: 3em;">🏆 PROJET TERMINÉ ! 🏆</h1>
+<p style="font-size: 1.8em; margin: 25px 0 15px 0; font-weight: bold;">BRAVO À TOUS !</p>
+<p style="font-size: 1.3em; margin: 15px 0;">Vous avez créé un système automatisé complet !</p>
+<p style="font-size: 1.2em; margin: 15px 0;">De l'analyse à la programmation, en passant par l'électronique</p>
+<p style="font-size: 1.4em; margin: 25px 0 0 0; font-weight: bold;">Vous êtes maintenant de VRAIS INGÉNIEURS ! 🚀💻🔧</p>
+</div>
+
+</div>
+
+</body>
+</html>

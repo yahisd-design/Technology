@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚦 Projet Feu Tricolore - 3ème</title>
+<style>
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.3em;
+    opacity: 0.95;
+}
+
+.intro {
+    padding: 40px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    text-align: center;
+}
+
+.intro h2 {
+    color: #1e3c72;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.seances-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 50px 40px;
+}
+
+.seance-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.seance-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.seance-card.seance1 {
+    border-color: #0a3d62;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.seance-card.seance1:hover {
+    background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+}
+
+.seance-card.seance2 {
+    border-color: #ff6f00;
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+}
+
+.seance-card.seance2:hover {
+    background: linear-gradient(135deg, #ffecb3 0%, #ffe082 100%);
+}
+
+.seance-card.seance3 {
+    border-color: #0288d1;
+    background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+}
+
+.seance-card.seance3:hover {
+    background: linear-gradient(135deg, #b3e5fc 0%, #81d4fa 100%);
+}
+
+.seance-card.seance4 {
+    border-color: #7b1fa2;
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+}
+
+.seance-card.seance4:hover {
+    background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+}
+
+.seance-card.seance5 {
+    border-color: #2e7d32;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.seance-card.seance5:hover {
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+}
+
+.seance-card.seance6 {
+    border-color: #e65100;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.seance-card.seance6:hover {
+    background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+}
+
+.seance-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.seance-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: #1e3c72;
+}
+
+.seance-card p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.seance-topics {
+    text-align: left;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed rgba(0,0,0,0.1);
+}
+
+.seance-topics strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #1e3c72;
+}
+
+.seance-topics ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.seance-topics li {
+    padding: 5px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.seance-topics li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.duree {
+    display: inline-block;
+    background: rgba(255,255,255,0.7);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.95em;
+    color: #1e3c72;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.footer {
+    background: #1e3c72;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 1.1em;
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .seances-grid {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+    
+    .seance-card h3 {
+        font-size: 1.5em;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🚦 PROJET FEU TRICOLORE</h1>
+        <p>Technologie - 3ème | Arduino & Programmation</p>
+    </div>
+
+    <div class="intro">
+        <h2>📚 Bienvenue dans votre projet !</h2>
+        <p>
+            Vous allez créer un <strong>feu tricolore automatisé</strong> de A à Z : 
+            de l'analyse fonctionnelle à la programmation, en passant par le montage électronique.
+            Un projet complet qui vous fera découvrir les métiers de l'ingénieur !
+        </p>
+    </div>
+
+    <div class="seances-grid">
+        <a href="seance1_analyse.html" class="seance-card seance1">
+            <span class="seance-icon">📊</span>
+            <h3>SÉANCE 1</h3>
+            <p>Analyser un objet technique</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Système technique</li>
+                    <li>Besoin et fonctions</li>
+                    <li>Diagramme pieuvre</li>
+                    <li>Observation terrain</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 1 heure</span>
+        </a>
+
+        <a href="seance2_cahier_charges.html" class="seance-card seance2">
+            <span class="seance-icon">📋</span>
+            <h3>SÉANCE 2</h3>
+            <p>Cahier des charges & SysML</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Exigences et contraintes</li>
+                    <li>Schémas SysML</li>
+                    <li>Loi d'Ohm (calculs)</li>
+                    <li>Découverte Tinkercad</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 1h30</span>
+        </a>
+
+        <a href="seance3_montage.html" class="seance-card seance3">
+            <span class="seance-icon">⚡</span>
+            <h3>SÉANCE 3</h3>
+            <p>Montage Électronique Réel</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Composants (LEDs, résistances)</li>
+                    <li>Breadboard et câblage</li>
+                    <li>Montage complet</li>
+                    <li>Tests et dépannage</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 1h30</span>
+        </a>
+
+        <a href="seance4_chaines.html" class="seance-card seance4">
+            <span class="seance-icon">🔄</span>
+            <h3>SÉANCE 4</h3>
+            <p>Chaînes d'Information et d'Énergie</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Systèmes automatisés</li>
+                    <li>Blocs fonctionnels</li>
+                    <li>Chaîne d'information</li>
+                    <li>Chaîne d'énergie</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 1 heure</span>
+        </a>
+
+        <a href="seance5_programmation_blocs.html" class="seance-card seance5">
+            <span class="seance-icon">💻</span>
+            <h3>SÉANCE 5</h3>
+            <p>Programmation par BLOCS</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Algorithmes</li>
+                    <li>Blocs Tinkercad</li>
+                    <li>Boucles et temporisations</li>
+                    <li>Test sur Arduino réel</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 2 heures</span>
+        </a>
+
+        <a href="seance6_defis_ameliorations.html" class="seance-card seance6">
+            <span class="seance-icon">🚀</span>
+            <h3>SÉANCE 6</h3>
+            <p>Défis et Améliorations</p>
+            <div class="seance-topics">
+                <strong>Au programme :</strong>
+                <ul>
+                    <li>Bouton piéton (+6 pts)</li>
+                    <li>Buzzer sonore (+7 pts)</li>
+                    <li>Durées variables (+7 pts)</li>
+                    <li>Projets créatifs</li>
+                </ul>
+            </div>
+            <span class="duree">⏱️ 1h30</span>
+        </a>
+    </div>
+
+    <div class="footer">
+        <p><strong>📁 Structure du projet GitHub</strong></p>
+        <p>Tous les fichiers HTML sont dans le même dépôt</p>
+        <p>index.html (cette page) + seance1.html → seance6.html</p>
+        <p style="margin-top: 20px; opacity: 0.8;">💡 Bon courage pour votre projet !</p>
+    </div>
+</div>
+
+</body>
+</html>

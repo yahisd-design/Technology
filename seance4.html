@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔄 SÉANCE 4 - Chaînes d'Information et d'Énergie</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #f3e5f5, #e1bee7);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #7b1fa2 0%, #9c27b0 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #4a148c; border-bottom: 4px solid #9c27b0; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #6a1b9a; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #9c27b0; padding-left: 20px; background: linear-gradient(90deg, #f3e5f5, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #7b1fa2; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4CAF50;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.encadre {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    border-left: 10px solid #9c27b0;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #e1f5fe;
+    padding: 20px;
+    border-left: 6px solid #0288d1;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.activite {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    border-left: 10px solid #ff9800;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.etape {
+    background: white;
+    border: 4px solid #9c27b0;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #9c27b0;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #9c27b0;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #f3e5f5; }
+tr:hover { background-color: #e1bee7; }
+.schema {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #4CAF50;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+.chaine-info {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    padding: 25px;
+    border-left: 8px solid #2196F3;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+.chaine-energie {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 25px;
+    border-left: 8px solid #ff9800;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 2px solid #8bc34a;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #9c27b0;
+    border-radius: 5px;
+    font-size: 1em;
+    margin: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>🔄 SÉANCE 4</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Chaînes d'Information et d'Énergie</h2>
+<p style="font-size: 1.2em; margin: 0;">Durée : 1 heure | Comprendre le système complet</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #2e7d32; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Ce qu'est une <strong>CHAÎNE D'INFORMATION</strong><br>
+✅ Ce qu'est une <strong>CHAÎNE D'ÉNERGIE</strong><br>
+✅ Identifier les <strong>BLOCS FONCTIONNELS</strong> (Acquérir, Traiter, Communiquer...)<br>
+✅ Tracer les chaînes pour NOTRE feu tricolore<br>
+✅ Calculer la <strong>CONSOMMATION ÉNERGÉTIQUE</strong><br>
+✅ Analyser d'autres systèmes automatisés<br><br>
+<strong>En résumé :</strong> Vous allez comprendre comment circulent l'information ET l'énergie dans votre projet ! 🔄
+</div>
+
+<h2>📚 PARTIE 1 : Les systèmes automatisés</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🤖 Qu'est-ce qu'un système automatisé ?</h3>
+
+<strong>Définition :</strong><br>
+Un système automatisé est un système technique qui fonctionne <strong>TOUT SEUL</strong>, sans intervention humaine permanente. Il prend des décisions de manière autonome grâce à un programme.<br><br>
+
+<div class="exemple">
+<strong>💡 Exemples de systèmes automatisés :</strong><br><br>
+
+<table>
+<tr><th>Système</th><th>Automatique ?</th><th>Pourquoi ?</th></tr>
+<tr>
+<td>🚦 Feu tricolore</td>
+<td style="background-color: #c8e6c9; text-align: center;">✅ OUI</td>
+<td>Change tout seul selon un programme</td>
+</tr>
+<tr>
+<td>🚪 Porte automatique (supermarché)</td>
+<td style="background-color: #c8e6c9; text-align: center;">✅ OUI</td>
+<td>Détecte les gens et s'ouvre toute seule</td>
+</tr>
+<tr>
+<td>🏠 Chauffage avec thermostat</td>
+<td style="background-color: #c8e6c9; text-align: center;">✅ OUI</td>
+<td>Se régule selon la température</td>
+</tr>
+<tr>
+<td>🚗 Voiture</td>
+<td style="background-color: #ffcdd2; text-align: center;">❌ NON</td>
+<td>A besoin d'un conducteur (sauf voiture autonome)</td>
+</tr>
+<tr>
+<td>🚲 Vélo</td>
+<td style="background-color: #ffcdd2; text-align: center;">❌ NON</td>
+<td>A besoin de quelqu'un pour pédaler</td>
+</tr>
+</table>
+</div>
+
+<div class="important">
+<strong>⚠️ Point clé :</strong><br>
+Un système automatisé possède TOUJOURS :<br>
+• Une <strong>chaîne d'INFORMATION</strong> (pour prendre des décisions)<br>
+• Une <strong>chaîne d'ÉNERGIE</strong> (pour agir physiquement)
+</div>
+</div>
+
+<h2>💡 PARTIE 2 : La CHAÎNE D'INFORMATION</h2>
+
+<div class="chaine-info">
+<h3 style="margin-top: 0; color: #1565c0;">📊 Qu'est-ce que la chaîne d'information ?</h3>
+
+<strong>Définition :</strong><br>
+La chaîne d'information traite les <strong>DONNÉES</strong> et prend les <strong>DÉCISIONS</strong>.<br>
+C'est le "cerveau" du système qui dit "quoi faire et quand".<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">LES 3 BLOCS DE LA CHAÎNE D'INFORMATION</strong><br><br>
+<pre style="font-size: 1.1em;">
+┌─────────────┐      ┌─────────────┐      ┌─────────────┐
+│             │      │             │      │             │
+│  ACQUÉRIR   │─────→│   TRAITER   │─────→│ COMMUNIQUER │
+│             │      │             │      │             │
+└─────────────┘      └─────────────┘      └─────────────┘
+      ↓                    ↓                    ↓
+   CAPTEURS          MICROCONTRÔLEUR        ACTIONNEURS
+   (Entrées)           (Programme)          (Ordres)
+
+
+<strong>DÉTAIL DE CHAQUE BLOC :</strong>
+
+┌──────────────────────────────────────────────────────────┐
+│ 1️⃣  ACQUÉRIR (Collecter l'information)                  │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Récupérer des informations de l'environnement    │
+│ Avec : Capteurs, boutons, horloges, détecteurs...       │
+│ Exemple : Capteur de température, bouton poussoir       │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 2️⃣  TRAITER (Analyser et décider)                       │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Analyser les données et prendre une décision     │
+│ Avec : Microcontrôleur, ordinateur, automate...         │
+│ Exemple : Arduino qui exécute un programme              │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 3️⃣  COMMUNIQUER (Transmettre l'ordre)                   │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Envoyer un ordre aux actionneurs                 │
+│ Avec : Signaux électriques, sans fil, réseau...         │
+│ Exemple : Signal HIGH/LOW vers une LED                  │
+└──────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<h4>🚦 Application au FEU TRICOLORE :</h4>
+
+<table>
+<tr style="background-color: #bbdefb;">
+<th>Bloc</th>
+<th>Dans NOTRE projet</th>
+<th>Composant utilisé</th>
+</tr>
+<tr>
+<td><strong>ACQUÉRIR</strong></td>
+<td>Mesurer le temps écoulé</td>
+<td>Horloge interne de l'Arduino (fonction millis())</td>
+</tr>
+<tr>
+<td><strong>TRAITER</strong></td>
+<td>Décider quelle LED allumer selon le temps<br>Exécuter le programme</td>
+<td>Microcontrôleur ATmega328P de l'Arduino<br>(Le "cerveau")</td>
+</tr>
+<tr>
+<td><strong>COMMUNIQUER</strong></td>
+<td>Envoyer l'ordre HIGH (5V) ou LOW (0V)<br>aux pins 11, 12, 13</td>
+<td>Pins numériques de l'Arduino<br>(Sorties digitales)</td>
+</tr>
+</table>
+
+<div class="exemple">
+<strong>💡 Exemple concret - Cycle du feu VERT :</strong><br><br>
+
+1️⃣ <strong>ACQUÉRIR :</strong> L'horloge interne compte → "3 secondes se sont écoulées"<br>
+↓<br>
+2️⃣ <strong>TRAITER :</strong> Le programme décide → "Il faut passer au feu orange maintenant"<br>
+↓<br>
+3️⃣ <strong>COMMUNIQUER :</strong> Arduino envoie → HIGH sur pin 12 (allumer orange), LOW sur pin 11 (éteindre vert)
+</div>
+</div>
+
+<h2>⚡ PARTIE 3 : La CHAÎNE D'ÉNERGIE</h2>
+
+<div class="chaine-energie">
+<h3 style="margin-top: 0; color: #e65100;">🔋 Qu'est-ce que la chaîne d'énergie ?</h3>
+
+<strong>Définition :</strong><br>
+La chaîne d'énergie transforme l'<strong>ÉNERGIE</strong> pour produire une <strong>ACTION PHYSIQUE</strong>.<br>
+C'est le "muscle" du système qui fait bouger, allumer, chauffer, etc.<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">LES 4 BLOCS DE LA CHAÎNE D'ÉNERGIE</strong><br><br>
+<pre style="font-size: 1.1em;">
+┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
+│           │   │           │   │           │   │           │
+│ ALIMENTER │──→│DISTRIBUER │──→│ CONVERTIR │──→│   AGIR    │
+│           │   │           │   │           │   │           │
+└───────────┘   └───────────┘   └───────────┘   └───────────┘
+      ↓               ↓               ↓               ↓
+   SOURCE         RÉGULATION     TRANSFORMATION    ACTION
+   D'ÉNERGIE      DE L'ÉNERGIE   DE L'ÉNERGIE    MÉCANIQUE
+
+
+<strong>DÉTAIL DE CHAQUE BLOC :</strong>
+
+┌──────────────────────────────────────────────────────────┐
+│ 1️⃣  ALIMENTER (Fournir l'énergie)                       │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Fournir l'énergie nécessaire au système          │
+│ Avec : Batterie, secteur 220V, USB, panneaux solaires.. │
+│ Exemple : Port USB qui fournit 5V                       │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 2️⃣  DISTRIBUER (Répartir l'énergie)                     │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Réguler et distribuer l'énergie aux bons endroits│
+│ Avec : Carte électronique, régulateur, résistances...   │
+│ Exemple : Arduino + résistances qui limitent le courant │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 3️⃣  CONVERTIR (Transformer l'énergie)                   │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : Changer la forme de l'énergie                    │
+│ Avec : Moteur, LED, haut-parleur, résistance chauffante │
+│ Exemple : LED qui transforme électricité → lumière      │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 4️⃣  AGIR (Produire l'action finale)                     │
+├──────────────────────────────────────────────────────────┤
+│ Rôle : L'action visible/utile du système                │
+│ Avec : Le résultat final (mouvement, lumière, son...)   │
+│ Exemple : Lumière rouge visible qui signale "STOP"      │
+└──────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<h4>🚦 Application au FEU TRICOLORE :</h4>
+
+<table>
+<tr style="background-color: #ffe0b2;">
+<th>Bloc</th>
+<th>Dans NOTRE projet</th>
+<th>Type d'énergie</th>
+</tr>
+<tr>
+<td><strong>ALIMENTER</strong></td>
+<td>Port USB de l'ordinateur</td>
+<td>Énergie électrique : 5V continu (DC)</td>
+</tr>
+<tr>
+<td><strong>DISTRIBUER</strong></td>
+<td>Carte Arduino + 3 résistances 220Ω</td>
+<td>Régulation du courant vers chaque LED<br>(max 20mA par LED)</td>
+</tr>
+<tr>
+<td><strong>CONVERTIR</strong></td>
+<td>Les 3 LEDs (rouge, orange, verte)</td>
+<td>Énergie électrique → Énergie lumineuse</td>
+</tr>
+<tr>
+<td><strong>AGIR</strong></td>
+<td>Lumière émise par les LEDs</td>
+<td>Signal visible : Rouge/Orange/Vert<br>Informer les usagers</td>
+</tr>
+</table>
+
+<div class="exemple">
+<strong>💡 Exemple concret - Allumer le feu ROUGE :</strong><br><br>
+
+1️⃣ <strong>ALIMENTER :</strong> USB fournit 5V à l'Arduino<br>
+↓<br>
+2️⃣ <strong>DISTRIBUER :</strong> Arduino envoie du courant vers pin 13 → traverse la résistance 220Ω → arrive à la LED rouge<br>
+↓<br>
+3️⃣ <strong>CONVERTIR :</strong> La LED rouge transforme l'électricité en lumière rouge<br>
+↓<br>
+4️⃣ <strong>AGIR :</strong> La lumière rouge est visible → Les automobilistes voient "STOP"
+</div>
+</div>
+
+<h2>🔄 PARTIE 4 : Les DEUX chaînes ensemble</h2>
+
+<div class="schema">
+<strong style="font-size: 1.4em;">SCHÉMA COMPLET - Vision globale</strong><br><br>
+<pre style="font-size: 1em;">
+╔════════════════════════════════════════════════════════╗
+║           CHAÎNE D'INFORMATION (en haut)               ║
+║           ═══════════════════════════                  ║
+║                                                        ║
+║  ⏱️ TEMPS  →  [TRAITER]  →  ORDRE DIGITAL             ║
+║   écoulé      (Arduino)      (HIGH/LOW)               ║
+║                    ║                                   ║
+║                    ║ COMMANDE                          ║
+║                    ║ (contrôle)                        ║
+║                    ↓                                   ║
+║           ═══════════════════════════                  ║
+║           CHAÎNE D'ÉNERGIE (en bas)                    ║
+╠════════════════════════════════════════════════════════╣
+║                                                        ║
+║  USB 5V → [DISTRIBUER] → [CONVERTIR] → 💡 LUMIÈRE     ║
+║          (Résistances)      (LEDs)       visible      ║
+║                                                        ║
+╚════════════════════════════════════════════════════════╝
+
+
+<strong>FONCTIONNEMENT DÉTAILLÉ :</strong>
+
+🔵 CHAÎNE D'INFORMATION (Le cerveau - décide)
+    │
+    ├─→ 1. Horloge interne compte le temps
+    ├─→ 2. Programme Arduino analyse : "3s écoulées ?"
+    ├─→ 3. Décision : "Changer de LED maintenant !"
+    └─→ 4. Envoie ordre : "Pin 12 = HIGH, autres = LOW"
+            │
+            ↓ COMMANDE (lien entre les 2 chaînes)
+            │
+🟠 CHAÎNE D'ÉNERGIE (Le muscle - agit)
+    │
+    ├─→ 1. USB fournit 5V
+    ├─→ 2. Arduino + résistances distribuent le courant
+    ├─→ 3. LED orange convertit électricité → lumière
+    └─→ 4. Lumière orange visible → "ATTENTION !"
+</pre>
+</div>
+
+<div class="important">
+<strong>🔑 Point clé à retenir :</strong><br><br>
+
+• La <strong>chaîne d'INFORMATION</strong> = Le CERVEAU qui décide<br>
+• La <strong>chaîne d'ÉNERGIE</strong> = Le MUSCLE qui agit<br>
+• Les deux sont <strong>LIÉES</strong> : l'information COMMANDE l'énergie<br>
+• Sans information → l'énergie ne sait pas quoi faire<br>
+• Sans énergie → l'information ne peut rien faire bouger
+</div>
+
+<h2>💰 PARTIE 5 : Bilan énergétique</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🔋 Calculer la consommation</h3>
+
+<strong>Pourquoi c'est important ?</strong><br>
+• Pour savoir combien ça coûte en électricité<br>
+• Pour l'écologie (moins consommer = mieux pour la planète)<br>
+• Pour choisir la bonne alimentation<br>
+• Pour le Brevet (vous devez savoir calculer !)<br><br>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Consommation d'UNE LED</h4>
+
+<div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
+<strong>Formule :</strong> P = U × I<br><br>
+
+<strong>Avec :</strong><br>
+• P = Puissance (en Watts - W)<br>
+• U = Tension (en Volts - V)<br>
+• I = Intensité/Courant (en Ampères - A)<br><br>
+
+<strong>Pour notre LED :</strong><br>
+• U = 2V (tension de la LED)<br>
+• I = 20mA = 0,02A (courant)<br><br>
+
+<strong>Calcul :</strong><br>
+P = 2V × 0,02A = <strong>0,04W</strong> (Watts)<br><br>
+
+<div class="astuce">
+💡 <strong>Comparaison :</strong><br>
+• Une LED = 0,04W<br>
+• Une vieille ampoule = 60W<br>
+• Rapport : 60 ÷ 0,04 = <strong>1500 fois plus économique !</strong>
+</div>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Consommation des 3 LEDs</h4>
+
+<div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
+<strong>Mais attention !</strong> Une seule LED est allumée à la fois<br><br>
+
+Donc la consommation est : <strong>1 × 0,04W = 0,04W</strong><br><br>
+
+Si on voulait allumer les 3 en même temps :<br>
+3 × 0,04W = 0,12W
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> Consommation de l'Arduino</h4>
+
+<div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
+L'Arduino Uno consomme environ : <strong>0,25W</strong><br>
+(varie selon ce qu'il fait, mais en moyenne c'est ça)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> TOTAL du système</h4>
+
+<div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0; border: 3px solid #4CAF50;">
+<strong style="font-size: 1.3em;">Consommation TOTALE :</strong><br><br>
+
+Arduino : 0,25W<br>
++ LED allumée : 0,04W<br>
+= <strong>0,29W</strong> (arrondissons à <strong>0,3W</strong>)<br><br>
+
+<div class="exemple">
+<strong>💡 Pour comprendre ce que ça représente :</strong><br><br>
+
+• Si le feu fonctionne <strong>24h/24</strong> pendant <strong>1 an</strong> :<br>
+→ 0,3W × 24h × 365 jours = 2628 Wh = <strong>2,6 kWh par an</strong><br><br>
+
+• Prix de l'électricité : environ 0,20€ par kWh<br>
+→ Coût par an : 2,6 × 0,20 = <strong>0,52€ par an</strong><br><br>
+
+• C'est PRESQUE RIEN ! 💚
+</div>
+</div>
+</div>
+</div>
+
+<h2>✏️ ACTIVITÉS PRATIQUES</h2>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #e65100;">📝 Exercice 1 : Compléter les chaînes</h3>
+
+<div class="etape">
+<h4>Consigne : Remplissez le tableau pour NOTRE feu tricolore</h4>
+
+<table>
+<tr style="background-color: #bbdefb;">
+<th colspan="3" style="text-align: center;">CHAÎNE D'INFORMATION</th>
+</tr>
+<tr>
+<th>ACQUÉRIR</th>
+<th>TRAITER</th>
+<th>COMMUNIQUER</th>
+</tr>
+<tr>
+<td><textarea rows="3" placeholder="Qu'est-ce qui est acquis ? Quel capteur ou information ?"></textarea></td>
+<td><textarea rows="3" placeholder="Quel composant traite ? Que décide-t-il ?"></textarea></td>
+<td><textarea rows="3" placeholder="Comment l'ordre est-il envoyé ? Par quoi ?"></textarea></td>
+</tr>
+</table>
+
+<table style="margin-top: 20px;">
+<tr style="background-color: #ffe0b2;">
+<th colspan="4" style="text-align: center;">CHAÎNE D'ÉNERGIE</th>
+</tr>
+<tr>
+<th>ALIMENTER</th>
+<th>DISTRIBUER</th>
+<th>CONVERTIR</th>
+<th>AGIR</th>
+</tr>
+<tr>
+<td><textarea rows="3" placeholder="D'où vient l'énergie ? Quelle tension ?"></textarea></td>
+<td><textarea rows="3" placeholder="Qui distribue ? Quelle protection ?"></textarea></td>
+<td><textarea rows="3" placeholder="Quel composant convertit ? Quelle transformation ?"></textarea></td>
+<td><textarea rows="3" placeholder="Quelle action finale ? Quel effet visible ?"></textarea></td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #e65100;">📝 Exercice 2 : Analyser d'autres systèmes</h3>
+
+<div class="etape">
+<h4>SYSTÈME A : Porte automatique de supermarché</h4>
+
+<strong>Fonctionnement :</strong> Quand quelqu'un s'approche, un capteur le détecte et un moteur ouvre la porte.<br><br>
+
+<strong>Complétez les chaînes :</strong><br><br>
+
+<strong>🔵 CHAÎNE D'INFORMATION :</strong><br>
+• ACQUÉRIR : <input type="text" placeholder="Quel capteur ?"><br>
+• TRAITER : <input type="text" placeholder="Qu'est-ce qui décide ?"><br>
+• COMMUNIQUER : <input type="text" placeholder="Ordre envoyé à quoi ?"><br><br>
+
+<strong>🟠 CHAÎNE D'ÉNERGIE :</strong><br>
+• ALIMENTER : <input type="text" placeholder="Source d'énergie ?"><br>
+• DISTRIBUER : <input type="text" placeholder="Comment l'énergie est distribuée ?"><br>
+• CONVERTIR : <input type="text" placeholder="Quel actionneur ?"><br>
+• AGIR : <input type="text" placeholder="Action finale ?">
+</div>
+
+<div class="etape">
+<h4>SYSTÈME B : Robot aspirateur</h4>
+
+<strong>Fonctionnement :</strong> Il se déplace tout seul, évite les obstacles et aspire la poussière.<br><br>
+
+<strong>Complétez les chaînes :</strong><br><br>
+
+<strong>🔵 CHAÎNE D'INFORMATION :</strong><br>
+• ACQUÉRIR : <input type="text" placeholder="Quels capteurs ? (plusieurs possibles)"><br>
+• TRAITER : <input type="text" placeholder="Qu'est-ce qui décide ?"><br>
+• COMMUNIQUER : <input type="text" placeholder="Ordres envoyés à quoi ?"><br><br>
+
+<strong>🟠 CHAÎNE D'ÉNERGIE :</strong><br>
+• ALIMENTER : <input type="text" placeholder="Source d'énergie ?"><br>
+• DISTRIBUER : <input type="text" placeholder="Comment l'énergie est distribuée ?"><br>
+• CONVERTIR : <input type="text" placeholder="Quels actionneurs ? (plusieurs)"><br>
+• AGIR : <input type="text" placeholder="Actions finales ? (plusieurs)">
+</div>
+
+<div class="etape">
+<h4>SYSTÈME C : Chauffage avec thermostat</h4>
+
+<strong>Fonctionnement :</strong> Si la température descend en dessous de 20°C, le chauffage s'allume. Au-dessus de 20°C, il s'éteint.<br><br>
+
+<strong>Complétez les chaînes :</strong><br><br>
+
+<strong>🔵 CHAÎNE D'INFORMATION :</strong><br>
+• ACQUÉRIR : <input type="text" placeholder="Quel capteur mesure quoi ?"><br>
+• TRAITER : <input type="text" placeholder="Quelle décision ?"><br>
+• COMMUNIQUER : <input type="text" placeholder="Ordre envoyé à quoi ?"><br><br>
+
+<strong>🟠 CHAÎNE D'ÉNERGIE :</strong><br>
+• ALIMENTER : <input type="text" placeholder="Source d'énergie ?"><br>
+• DISTRIBUER : <input type="text" placeholder="Comment ?"><br>
+• CONVERTIR : <input type="text" placeholder="Quelle transformation d'énergie ?"><br>
+• AGIR : <input type="text" placeholder="Action finale ?">
+</div>
+</div>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #e65100;">📝 Exercice 3 : Calculs énergétiques</h3>
+
+<div class="etape">
+<h4>Situation 1 : Modifier notre feu</h4>
+
+<strong>Question :</strong> Si on remplace nos LEDs par des LEDs plus puissantes qui consomment 50mA (au lieu de 20mA), quelle sera la nouvelle consommation ?<br><br>
+
+<strong>Calculs à faire :</strong><br><br>
+
+Puissance d'UNE LED :<br>
+P = U × I = 2V × <input type="text" style="width: 100px;"> A = <input type="text" style="width: 100px;"> W<br><br>
+
+Puissance TOTALE du système :<br>
+Arduino : 0,25W<br>
++ LED : <input type="text" style="width: 100px;"> W<br>
+= <input type="text" style="width: 100px;"> W<br><br>
+
+<strong>Est-ce plus ou moins économique ?</strong><br>
+<textarea rows="2" placeholder="Expliquez..."></textarea>
+</div>
+
+<div class="etape">
+<h4>Situation 2 : Comparer avec un vrai feu de rue</h4>
+
+<strong>Données :</strong><br>
+• Un vrai feu tricolore de rue consomme environ 15W (avec 3 LEDs puissantes)<br>
+• Notre feu Arduino consomme 0,3W<br><br>
+
+<strong>Questions :</strong><br><br>
+
+1️⃣ Combien de fois notre feu est-il plus économique ?<br>
+Rapport = <input type="text" style="width: 150px;"> ÷ <input type="text" style="width: 150px;"> = <input type="text" style="width: 150px;"> fois<br><br>
+
+2️⃣ Si un vrai feu fonctionne 24h/24 pendant 1 an, combien consomme-t-il ?<br>
+Énergie = 15W × 24h × 365 jours = <input type="text" style="width: 150px;"> kWh<br><br>
+
+3️⃣ Coût annuel (0,20€ par kWh) ?<br>
+Coût = <input type="text" style="width: 150px;"> kWh × 0,20€ = <input type="text" style="width: 150px;"> €<br><br>
+
+4️⃣ Dans une ville avec 500 feux, quel est le coût total par an ?<br>
+Total = 500 × <input type="text" style="width: 150px;"> € = <input type="text" style="width: 150px;"> €
+</div>
+</div>
+
+<div class="activite">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0; color: #e65100;">📝 Exercice 4 : Schéma global à dessiner</h3>
+
+<div class="etape">
+<h4>Consigne : Sur une feuille A4, dessinez le schéma complet</h4>
+
+<strong>Votre schéma doit montrer :</strong><br><br>
+
+<div class="checklist">
+☐ Les DEUX chaînes (information en haut, énergie en bas)<br>
+☐ Tous les blocs fonctionnels (7 blocs au total)<br>
+☐ Les flèches qui indiquent le sens de circulation<br>
+☐ Le lien entre les deux chaînes (commande)<br>
+☐ Les noms des composants réels de notre projet<br>
+☐ Des couleurs différentes pour les 2 chaînes<br>
+☐ Une légende claire
+</div>
+
+<div class="astuce">
+💡 <strong>Conseils :</strong><br>
+• Utilisez une règle pour tracer des lignes droites<br>
+• Chaîne d'information en BLEU<br>
+• Chaîne d'énergie en ORANGE<br>
+• Écrivez gros et lisiblement<br>
+• Laissez de l'espace entre les blocs
+</div>
+</div>
+</div>
+
+<h2>💡 QUIZ DE FIN DE SÉANCE</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">✅ Testez vos connaissances !</h3>
+
+<div class="etape">
+<strong>Question 1 :</strong> Quelle est la différence entre chaîne d'information et chaîne d'énergie ?<br>
+<textarea rows="3" placeholder="Expliquez avec vos propres mots..."></textarea>
+</div>
+
+<div class="etape">
+<strong>Question 2 :</strong> Associez chaque fonction à la bonne chaîne :<br><br>
+
+<table>
+<tr><th>Fonction</th><th>Chaîne d'information</th><th>Chaîne d'énergie</th></tr>
+<tr><td>ACQUÉRIR</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>ALIMENTER</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>TRAITER</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>DISTRIBUER</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>COMMUNIQUER</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>CONVERTIR</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+<tr><td>AGIR</td><td style="text-align: center;"><input type="checkbox"></td><td style="text-align: center;"><input type="checkbox"></td></tr>
+</table>
+</div>
+
+<div class="etape">
+<strong>Question 3 :</strong> Dans notre feu tricolore, quel composant joue le rôle de "TRAITER" ?<br>
+<label><input type="radio" name="q3"> Les LEDs</label><br>
+<label><input type="radio" name="q3"> Le microcontrôleur Arduino</label><br>
+<label><input type="radio" name="q3"> Les résistances</label><br>
+<label><input type="radio" name="q3"> Le port USB</label>
+</div>
+
+<div class="etape">
+<strong>Question 4 :</strong> Quelle transformation d'énergie fait la LED ?<br>
+<label><input type="radio" name="q4"> Électrique → Mécanique</label><br>
+<label><input type="radio" name="q4"> Électrique → Lumineuse</label><br>
+<label><input type="radio" name="q4"> Chimique → Électrique</label><br>
+<label><input type="radio" name="q4"> Thermique → Électrique</label>
+</div>
+
+<div class="etape">
+<strong>Question 5 :</strong> Notre système consomme environ :<br>
+<label><input type="radio" name="q5"> 0,3 W</label><br>
+<label><input type="radio" name="q5"> 3 W</label><br>
+<label><input type="radio" name="q5"> 30 W</label><br>
+<label><input type="radio" name="q5"> 300 W</label>
+</div>
+
+<div class="etape">
+<strong>Question 6 :</strong> Pourquoi les LEDs sont-elles plus économiques que les vieilles ampoules ?<br>
+<textarea rows="3" placeholder="Donnez au moins 2 raisons..."></textarea>
+</div>
+
+<div class="etape">
+<strong>Question 7 :</strong> Vrai ou Faux ?<br><br>
+
+<table>
+<tr><th>Affirmation</th><th>Vrai</th><th>Faux</th></tr>
+<tr>
+<td>La chaîne d'information commande la chaîne d'énergie</td>
+<td style="text-align: center;"><input type="checkbox"></td>
+<td style="text-align: center;"><input type="checkbox"></td>
+</tr>
+<tr>
+<td>Un système automatisé a besoin d'un humain en permanence</td>
+<td style="text-align: center;"><input type="checkbox"></td>
+<td style="text-align: center;"><input type="checkbox"></td>
+</tr>
+<tr>
+<td>ACQUÉRIR = récupérer une information</td>
+<td style="text-align: center;"><input type="checkbox"></td>
+<td style="text-align: center;"><input type="checkbox"></td>
+</tr>
+<tr>
+<td>AGIR = prendre une décision</td>
+<td style="text-align: center;"><input type="checkbox"></td>
+<td style="text-align: center;"><input type="checkbox"></td>
+</tr>
+<tr>
+<td>Notre feu peut fonctionner sans la chaîne d'énergie</td>
+<td style="text-align: center;"><input type="checkbox"></td>
+<td style="text-align: center;"><input type="checkbox"></td>
+</tr>
+</table>
+</div>
+
+<div class="etape">
+<strong>Question 8 :</strong> Citez 3 autres systèmes automatisés de la vie quotidienne :<br>
+1. <input type="text" placeholder="Exemple : Distributeur automatique"><br>
+2. <input type="text" placeholder="Votre réponse..."><br>
+3. <input type="text" placeholder="Votre réponse...">
+</div>
+</div>
+
+<h2>📺 VIDÉOS RECOMMANDÉES</h2>
+
+<div class="video-box">
+<h3 style="margin-top: 0;">🎬 Pour approfondir :</h3>
+
+<div class="etape">
+<h4>Vidéo 1 : "Les chaînes d'information et d'énergie"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"chaîne information énergie technologie collège"</em><br>
+<strong>⏱️ Durée :</strong> 5-8 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Différence entre les deux chaînes<br>
+• Les blocs fonctionnels<br>
+• Des exemples concrets
+</div>
+
+<div class="etape">
+<h4>Vidéo 2 : "Les systèmes automatisés"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"systèmes automatisés 3ème technologie"</em><br>
+<strong>⏱️ Durée :</strong> 4-6 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Qu'est-ce qu'un système automatisé ?<br>
+• Exemples de la vie quotidienne<br>
+• Le lien information/énergie
+</div>
+
+<div class="etape">
+<h4>Vidéo 3 : "Calculer la consommation électrique"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"calculer puissance électrique formule"</em><br>
+<strong>⏱️ Durée :</strong> 3-5 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Formule P = U × I<br>
+• Conversion des unités (mA → A, W → kW)<br>
+• Calcul du coût
+</div>
+</div>
+
+<h2>📚 CE QU'IL FAUT RETENIR</h2>
+
+<div class="important">
+<h3 style="margin-top: 0;">✨ Les 15 points ESSENTIELS :</h3>
+
+<table>
+<tr><th style="width: 5%;">N°</th><th>Point clé à retenir</th></tr>
+<tr><td>1</td><td>Un <strong>système automatisé</strong> fonctionne seul, sans humain en permanence</td></tr>
+<tr><td>2</td><td>Il possède TOUJOURS <strong>2 chaînes</strong> : information ET énergie</td></tr>
+<tr><td>3</td><td><strong>Chaîne d'information</strong> = Le CERVEAU (décide quoi faire)</td></tr>
+<tr><td>4</td><td><strong>Chaîne d'énergie</strong> = Le MUSCLE (fait l'action physique)</td></tr>
+<tr><td>5</td><td>Chaîne d'information : <strong>ACQUÉRIR → TRAITER → COMMUNIQUER</strong></td></tr>
+<tr><td>6</td><td>Chaîne d'énergie : <strong>ALIMENTER → DISTRIBUER → CONVERTIR → AGIR</strong></td></tr>
+<tr><td>7</td><td>L'information <strong>COMMANDE</strong> l'énergie (lien entre les 2 chaînes)</td></tr>
+<tr><td>8</td><td><strong>ACQUÉRIR</strong> = Récupérer des informations (capteurs, horloges...)</td></tr>
+<tr><td>9</td><td><strong>TRAITER</strong> = Analyser et décider (microcontrôleur, programme)</td></tr>
+<tr><td>10</td><td><strong>COMMUNIQUER</strong> = Envoyer l'ordre (signaux, pins...)</td></tr>
+<tr><td>11</td><td><strong>CONVERTIR</strong> = Changer la forme d'énergie (LED : électrique → lumière)</td></tr>
+<tr><td>12</td><td>Notre feu consomme <strong>0,3W</strong> (très économique !)</td></tr>
+<tr><td>13</td><td>Formule puissance : <strong>P = U × I</strong> (en Watts)</td></tr>
+<tr><td>14</td><td>LEDs = <strong>1500 fois plus économiques</strong> que vieilles ampoules</td></tr>
+<tr><td>15</td><td>Pour le Brevet : savoir identifier les blocs des 2 chaînes</td></tr>
+</table>
+</div>
+
+<div class="attention">
+<h3 style="margin-top: 0;">📝 POUR LA PROCHAINE SÉANCE :</h3>
+
+✅ <strong>À RÉVISER :</strong> Les 7 blocs fonctionnels par cœur<br>
+✅ <strong>À SAVOIR :</strong> Différencier information et énergie<br>
+✅ <strong>À APPORTER :</strong> Votre montage (ne pas démonter !)<br>
+✅ <strong>À REGARDER :</strong> Au moins 1 vidéo sur les chaînes<br>
+✅ <strong>BONUS :</strong> Trouvez 5 systèmes automatisés chez vous<br><br>
+
+<strong>🎉 PROCHAINE SÉANCE :</strong> On va enfin PROGRAMMER notre feu avec des BLOCS ! 💻<br>
+C'est la séance la plus IMPORTANTE du projet !
+</div>
+
+<div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #7b1fa2, #9c27b0); color: white; border-radius: 12px;">
+<h2 style="color: white; border: none; margin: 0;">🎉 Bravo ! Séance 4 terminée !</h2>
+<p style="font-size: 1.3em; margin: 15px 0 0 0;">Vous comprenez maintenant comment circulent l'information et l'énergie !</p>
+<p style="font-size: 1.1em; margin: 10px 0 0 0;">Prochaine étape : La PROGRAMMATION par BLOCS ! 💻</p>
+</div>
+
+</div>
+
+</body>
+</html>

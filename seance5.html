@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 SÉANCE 5 - Programmation par BLOCS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #1b5e20; border-bottom: 4px solid #4caf50; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #2e7d32; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #4caf50; padding-left: 20px; background: linear-gradient(90deg, #e8f5e9, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #388e3c; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    border-left: 10px solid #ff9800;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.encadre {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4caf50;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.bloc-programme {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #ff9800;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #e1f5fe;
+    padding: 20px;
+    border-left: 6px solid #0288d1;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.etape {
+    background: white;
+    border: 4px solid #4caf50;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 45px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.3em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #4caf50;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #e8f5e9; }
+tr:hover { background-color: #c8e6c9; }
+.schema {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #9c27b0;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+.bloc-visual {
+    background: white;
+    border: 3px solid #666;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 15px 5px;
+    display: inline-block;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    font-size: 1.05em;
+}
+.bloc-orange { background-color: #ff9800; color: white; }
+.bloc-bleu { background-color: #2196F3; color: white; }
+.bloc-violet { background-color: #9c27b0; color: white; }
+.bloc-vert { background-color: #4caf50; color: white; }
+.bloc-rouge { background-color: #f44336; color: white; }
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 2px solid #8bc34a;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+.code-equivalence {
+    background-color: #263238;
+    color: #aed581;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+}
+.success {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border: 3px solid #4caf50;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>💻 SÉANCE 5</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Programmation par BLOCS</h2>
+<p style="font-size: 1.3em; margin: 0;">⏱️ Durée : 2 heures | LA séance la plus importante !</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #e65100; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Ce qu'est un <strong>ALGORITHME</strong><br>
+✅ Utiliser les <strong>BLOCS Tinkercad</strong> (Output, Control...)<br>
+✅ Créer une <strong>BOUCLE INFINIE</strong><br>
+✅ Programmer les <strong>TEMPORISATIONS</strong> (attendre X secondes)<br>
+✅ Allumer et éteindre les LEDs dans le bon ordre<br>
+✅ <strong>TESTER</strong> votre programme sur le vrai Arduino<br>
+✅ <strong>DÉBOGUER</strong> en cas de problème<br><br>
+<strong>🎉 EN RÉSUMÉ :</strong> Votre feu tricolore va ENFIN fonctionner tout seul ! 🚦
+</div>
+
+<div class="attention">
+<h3 style="margin-top: 0;">🚨 VÉRIFICATION AVANT DE COMMENCER</h3>
+
+<div class="checklist">
+<strong>✅ Checklist obligatoire :</strong><br><br>
+☐ Votre montage électronique est COMPLET et FONCTIONNEL<br>
+☐ Vous avez votre circuit Tinkercad ouvert sur l'ordinateur<br>
+☐ L'Arduino est connecté en USB à l'ordinateur<br>
+☐ Vous vous souvenez des numéros de pins : 11=Vert, 12=Orange, 13=Rouge<br>
+☐ Vous avez lu les règles de sécurité (débrancher avant de toucher)<br>
+☐ Le professeur est disponible pour valider votre programme
+</div>
+</div>
+
+<h2>📚 PARTIE 1 : Qu'est-ce qu'un algorithme ?</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🤔 Définitions essentielles</h3>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> ALGORITHME</h4>
+
+<strong>Définition :</strong><br>
+Un algorithme est une <strong>suite d'instructions ordonnées</strong> qui permet de résoudre un problème ou d'accomplir une tâche.<br><br>
+
+<div class="exemple">
+<strong>💡 Exemple de la vie quotidienne : Faire des crêpes</strong><br><br>
+
+<strong>Algorithme (recette) :</strong><br>
+1. Mettre 250g de farine dans un bol<br>
+2. Ajouter 3 œufs<br>
+3. Ajouter 50cl de lait<br>
+4. Mélanger jusqu'à obtenir une pâte lisse<br>
+5. Faire chauffer une poêle<br>
+6. Verser une louche de pâte<br>
+7. Attendre 1 minute<br>
+8. Retourner la crêpe<br>
+9. Attendre 1 minute<br>
+10. Recommencer à l'étape 6 jusqu'à épuisement de la pâte<br><br>
+
+<strong>Points importants :</strong><br>
+• Les instructions sont dans un <strong>ORDRE PRÉCIS</strong><br>
+• On ne peut pas inverser (œufs avant farine = OK, mais cuire avant mélanger = ❌)<br>
+• Il y a une <strong>BOUCLE</strong> (répéter pour chaque crêpe)<br>
+• Il y a des <strong>TEMPORISATIONS</strong> (attendre 1 minute)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> PROGRAMME</h4>
+
+<strong>Définition :</strong><br>
+Un programme est la <strong>traduction</strong> d'un algorithme dans un langage que la machine comprend.<br><br>
+
+<strong>Dans notre cas :</strong><br>
+• <strong>Algorithme</strong> = les étapes écrites en français<br>
+• <strong>Programme</strong> = les blocs Tinkercad que l'Arduino comprend
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> Les 4 structures de base</h4>
+
+<table>
+<tr style="background-color: #c8e6c9;">
+<th>Structure</th>
+<th>Description</th>
+<th>Exemple feu tricolore</th>
+</tr>
+<tr>
+<td><strong>SÉQUENCE</strong></td>
+<td>Instructions exécutées les unes après les autres</td>
+<td>Allumer vert → Attendre → Éteindre vert → Allumer orange</td>
+</tr>
+<tr>
+<td><strong>BOUCLE</strong></td>
+<td>Répétition d'instructions</td>
+<td>Répéter le cycle Vert-Orange-Rouge indéfiniment</td>
+</tr>
+<tr>
+<td><strong>CONDITION</strong></td>
+<td>Exécution SI une condition est vraie</td>
+<td>SI bouton pressé ALORS passer au rouge</td>
+</tr>
+<tr>
+<td><strong>TEMPORISATION</strong></td>
+<td>Attente pendant un temps défini</td>
+<td>Attendre 3 secondes avec le feu vert allumé</td>
+</tr>
+</table>
+
+<div class="important">
+<strong>Pour notre feu tricolore, nous utilisons :</strong><br>
+✅ SÉQUENCE (allumer les LEDs dans l'ordre)<br>
+✅ BOUCLE (répéter le cycle pour toujours)<br>
+✅ TEMPORISATION (attendre 3s, 1s, 3s...)<br>
+❌ CONDITION (pas pour l'instant, on verra en séance 6)
+</div>
+</div>
+</div>
+
+<h2>🧩 PARTIE 2 : Les BLOCS Tinkercad</h2>
+
+<div class="bloc-programme">
+<h3 style="margin-top: 0; color: #e65100;">🎮 Découverte des catégories de blocs</h3>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">LES 4 CATÉGORIES ESSENTIELLES</strong><br><br>
+<pre style="font-size: 1em;">
+┌────────────────────────────────────────────────────┐
+│        CATÉGORIES DE BLOCS TINKERCAD               │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│  🔵 OUTPUT (Sortie)                               │
+│  • Mettre la broche X en état HIGH/LOW            │
+│  • Contrôler les LEDs, moteurs, etc.              │
+│                                                    │
+│  🟣 CONTROL (Contrôle)                            │
+│  • Répéter indéfiniment (boucle infinie)          │
+│  • Attendre X secondes (temporisation)            │
+│  • Si... alors... (condition)                     │
+│  • Répéter X fois                                 │
+│                                                    │
+│  🟢 INPUT (Entrée)                                │
+│  • Lire l'état d'une broche                       │
+│  • Lire un capteur                                │
+│                                                    │
+│  🟡 VARIABLES                                      │
+│  • Créer une variable                             │
+│  • Modifier une variable                          │
+│  • Faire des calculs                              │
+│                                                    │
+└────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<h4>🔵 BLOC OUTPUT - "Mettre la broche X en état Y"</h4>
+
+<div class="bloc-visual bloc-orange">
+Set pin <input type="text" value="11" style="width: 40px; text-align: center;"> to <select><option>HIGH</option><option>LOW</option></select>
+</div>
+
+<div class="encadre">
+<strong>À quoi ça sert ?</strong><br>
+Ce bloc permet d'allumer (HIGH) ou d'éteindre (LOW) une sortie numérique.<br><br>
+
+<strong>Dans notre projet :</strong><br>
+• <strong>HIGH</strong> = Envoyer 5V → La LED s'allume ✅<br>
+• <strong>LOW</strong> = Envoyer 0V → La LED s'éteint ❌<br><br>
+
+<strong>Exemple concret :</strong><br>
+• "Set pin 11 to HIGH" = Allumer la LED verte<br>
+• "Set pin 12 to LOW" = Éteindre la LED orange
+</div>
+
+<h4>🟣 BLOC CONTROL - "Répéter indéfiniment"</h4>
+
+<div class="bloc-visual bloc-violet" style="display: block; width: 300px;">
+Forever<br>
+<div style="margin-left: 20px; margin-top: 10px; padding: 15px; background: rgba(255,255,255,0.3); border-radius: 5px;">
+[Les blocs à répéter vont ici]
+</div>
+</div>
+
+<div class="encadre">
+<strong>À quoi ça sert ?</strong><br>
+Ce bloc crée une BOUCLE INFINIE. Tout ce qui est à l'intérieur se répète encore et encore, sans jamais s'arrêter.<br><br>
+
+<strong>Dans notre projet :</strong><br>
+Notre feu doit fonctionner EN CONTINU, 24h/24, 7j/7.<br>
+On met TOUT le cycle (Vert-Orange-Rouge) dans ce bloc !
+</div>
+
+<h4>🟣 BLOC CONTROL - "Attendre X secondes"</h4>
+
+<div class="bloc-visual bloc-violet">
+Wait <input type="text" value="3" style="width: 40px; text-align: center;"> seconds
+</div>
+
+<div class="encadre">
+<strong>À quoi ça sert ?</strong><br>
+Ce bloc met le programme en PAUSE pendant X secondes.<br>
+Pendant ce temps, rien ne change (la LED reste dans son état).<br><br>
+
+<strong>Dans notre projet :</strong><br>
+• Feu vert : attendre 3 secondes<br>
+• Feu orange : attendre 1 seconde<br>
+• Feu rouge : attendre 3 secondes
+</div>
+</div>
+
+<h2>🎯 PARTIE 3 : ALGORITHME du feu tricolore</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">📝 Écrire l'algorithme EN FRANÇAIS d'abord</h3>
+
+<div class="schema">
+<strong style="font-size: 1.3em;">ALGORITHME COMPLET - Version française</strong><br><br>
+<pre style="font-size: 1.1em;">
+╔══════════════════════════════════════════════════╗
+║  DÉBUT DU PROGRAMME                              ║
+╠══════════════════════════════════════════════════╣
+║                                                  ║
+║  📦 RÉPÉTER INDÉFINIMENT :                      ║
+║                                                  ║
+║     ┌─────────────────────────────────────┐     ║
+║     │  🟢 PHASE VERTE                     │     ║
+║     │                                     │     ║
+║     │  1. Allumer LED verte (pin 11)     │     ║
+║     │  2. Éteindre LED orange (pin 12)   │     ║
+║     │  3. Éteindre LED rouge (pin 13)    │     ║
+║     │  4. Attendre 3 secondes            │     ║
+║     └─────────────────────────────────────┘     ║
+║                                                  ║
+║     ┌─────────────────────────────────────┐     ║
+║     │  🟠 PHASE ORANGE                    │     ║
+║     │                                     │     ║
+║     │  5. Éteindre LED verte (pin 11)    │     ║
+║     │  6. Allumer LED orange (pin 12)    │     ║
+║     │  7. Éteindre LED rouge (pin 13)    │     ║
+║     │  8. Attendre 1 seconde             │     ║
+║     └─────────────────────────────────────┘     ║
+║                                                  ║
+║     ┌─────────────────────────────────────┐     ║
+║     │  🔴 PHASE ROUGE                     │     ║
+║     │                                     │     ║
+║     │  9. Éteindre LED verte (pin 11)    │     ║
+║     │  10. Éteindre LED orange (pin 12)  │     ║
+║     │  11. Allumer LED rouge (pin 13)    │     ║
+║     │  12. Attendre 3 secondes           │     ║
+║     └─────────────────────────────────────┘     ║
+║                                                  ║
+║  ↻ Retour au début de la boucle (étape 1)      ║
+║                                                  ║
+╚══════════════════════════════════════════════════╝
+
+<strong>ANALYSE :</strong>
+
+• Nombre total d'instructions : 12
+• Nombre de blocs "Set pin" : 9 (3 par phase)
+• Nombre de blocs "Wait" : 3 (1 par phase)
+• Durée d'un cycle complet : 3 + 1 + 3 = 7 secondes
+• Structure : 1 boucle infinie qui contient 3 séquences
+</pre>
+</div>
+
+<div class="important">
+<strong>⚠️ POINT CRUCIAL :</strong><br>
+À chaque phase, on doit <strong>EXPLICITEMENT</strong> dire l'état des 3 LEDs !<br><br>
+
+❌ <strong>ERREUR</strong> : Juste dire "Allumer LED verte"<br>
+→ Les autres LEDs restent dans leur état précédent !<br><br>
+
+✅ <strong>CORRECT</strong> : Dire "Allumer verte + Éteindre orange + Éteindre rouge"<br>
+→ On est sûr qu'UNE SEULE LED est allumée !
+</div>
+</div>
+
+<h2>🛠️ PARTIE 4 : CONSTRUCTION du programme par BLOCS</h2>
+
+<div class="attention">
+<h3 style="margin-top: 0;">🚀 C'EST PARTI ! Suivez chaque étape scrupuleusement</h3>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> Ouvrir l'éditeur de CODE sur Tinkercad</h4>
+
+<div class="checklist">
+☐ Ouvrez votre circuit Tinkercad (celui de la séance 2)<br>
+☐ Cliquez sur le bouton <strong>"Code"</strong> en haut à droite<br>
+☐ Dans le menu déroulant, choisissez <strong>"Blocks + Text"</strong><br>
+☐ L'éditeur s'ouvre : vous voyez les catégories de blocs à gauche<br>
+☐ Au centre : zone de travail (là où vous allez glisser vos blocs)<br>
+☐ À droite : aperçu du code texte (ignorez pour l'instant)
+</div>
+
+<div class="astuce">
+💡 <strong>Vous voyez un programme par défaut ?</strong><br>
+Pas de panique ! On va tout effacer et recommencer from scratch (depuis zéro) !<br>
+Sélectionnez tous les blocs (Ctrl+A) et appuyez sur Suppr.
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> Créer la BOUCLE INFINIE</h4>
+
+<div class="checklist">
+☐ Dans la catégorie <strong>🟣 CONTROL</strong> (à gauche)<br>
+☐ Trouvez le bloc <strong>"Forever"</strong> (Répéter indéfiniment)<br>
+☐ Cliquez dessus et GLISSEZ-le dans la zone de travail centrale<br>
+☐ Le bloc apparaît : c'est une "boîte" où on va mettre tous les autres blocs<br>
+☐ Vous devriez voir : "Forever" avec un espace vide à l'intérieur
+</div>
+
+<div class="important">
+<strong>🎯 Ce bloc "Forever" représente la fonction loop() de l'Arduino.</strong><br>
+Tout ce qui est dedans sera répété infiniment, encore et encore, jusqu'à ce qu'on débranche l'Arduino !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> PHASE VERTE - Allumer la LED verte</h4>
+
+<div class="checklist">
+☐ Catégorie <strong>🔵 OUTPUT</strong><br>
+☐ Trouvez le bloc <strong>"Set pin __ to __"</strong><br>
+☐ Glissez-le À L'INTÉRIEUR du bloc "Forever"<br>
+☐ Cliquez sur le premier champ (numéro de pin) : tapez <strong>11</strong><br>
+☐ Cliquez sur le deuxième champ : sélectionnez <strong>HIGH</strong><br>
+☐ Résultat : "Set pin 11 to HIGH"
+</div>
+
+<div class="astuce">
+💡 <strong>Astuce :</strong> Le bloc doit "s'emboîter" dans le Forever comme une pièce de puzzle !<br>
+Si ça ne s'emboîte pas, rapprochez-le jusqu'à ce qu'il devienne légèrement transparent, puis lâchez.
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> PHASE VERTE - Éteindre les 2 autres LEDs</h4>
+
+<div class="checklist">
+☐ Ajoutez un 2ème bloc "Set pin __ to __"<br>
+☐ Placez-le JUSTE EN DESSOUS du précédent<br>
+☐ Configurez : <strong>pin 12 to LOW</strong> (éteindre LED orange)<br><br>
+
+☐ Ajoutez un 3ème bloc "Set pin __ to __"<br>
+☐ Placez-le JUSTE EN DESSOUS<br>
+☐ Configurez : <strong>pin 13 to LOW</strong> (éteindre LED rouge)
+</div>
+
+<div class="important">
+<strong>✅ À ce stade, vous devez avoir 3 blocs empilés :</strong><br>
+1. Set pin 11 to HIGH<br>
+2. Set pin 12 to LOW<br>
+3. Set pin 13 to LOW
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">5</span> PHASE VERTE - Attendre 3 secondes</h4>
+
+<div class="checklist">
+☐ Catégorie <strong>🟣 CONTROL</strong><br>
+☐ Trouvez le bloc <strong>"Wait __ seconds"</strong><br>
+☐ Glissez-le EN DESSOUS des 3 blocs précédents<br>
+☐ Tapez <strong>3</strong> dans le champ (3 secondes)<br>
+☐ Résultat : "Wait 3 seconds"
+</div>
+
+<div class="success">
+<strong>🎉 BRAVO ! La phase VERTE est terminée !</strong><br>
+Votre feu va maintenant :<br>
+• Allumer le vert<br>
+• Éteindre orange et rouge<br>
+• Attendre 3 secondes
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">6</span> PHASE ORANGE - Tous les blocs</h4>
+
+<div class="checklist">
+<strong>EN DESSOUS de "Wait 3 seconds", ajoutez :</strong><br><br>
+
+☐ Set pin <strong>11</strong> to <strong>LOW</strong> (éteindre vert)<br>
+☐ Set pin <strong>12</strong> to <strong>HIGH</strong> (allumer orange)<br>
+☐ Set pin <strong>13</strong> to <strong>LOW</strong> (éteindre rouge)<br>
+☐ Wait <strong>1</strong> seconds (attendre 1 seconde)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">7</span> PHASE ROUGE - Tous les blocs</h4>
+
+<div class="checklist">
+<strong>EN DESSOUS de "Wait 1 seconds", ajoutez :</strong><br><br>
+
+☐ Set pin <strong>11</strong> to <strong>LOW</strong

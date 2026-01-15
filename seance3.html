@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ SÉANCE 3 - Montage Électronique Réel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #e1f5fe, #b3e5fc);
+    padding: 20px;
+    line-height: 1.8;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+header {
+    background: linear-gradient(135deg, #0288d1 0%, #03a9f4 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+h1 { margin: 0; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+h2 { color: #01579b; border-bottom: 4px solid #03a9f4; padding-bottom: 15px; margin-top: 40px; font-size: 2em; }
+h3 { color: #0277bd; margin-top: 30px; font-size: 1.6em; border-left: 6px solid #03a9f4; padding-left: 20px; background: linear-gradient(90deg, #e1f5fe, transparent); padding: 10px 20px; border-radius: 5px; }
+h4 { color: #0288d1; font-size: 1.3em; margin-top: 20px; }
+.objectif {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    border-left: 10px solid #4CAF50;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.encadre {
+    background: linear-gradient(135deg, #e1f5fe, #b3e5fc);
+    padding: 30px;
+    border-left: 10px solid #03a9f4;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.exemple {
+    background-color: #f3e5f5;
+    padding: 20px;
+    border-left: 6px solid #9c27b0;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.astuce {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-left: 6px solid #fbc02d;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.attention {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    padding: 25px;
+    border-left: 10px solid #f44336;
+    margin: 25px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.securite {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    padding: 30px;
+    border-left: 10px solid #ff5722;
+    margin: 30px 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    font-size: 1.1em;
+}
+.etape {
+    background: white;
+    border: 4px solid #03a9f4;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.numero-etape {
+    display: inline-block;
+    background-color: #03a9f4;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 2px solid #ddd;
+    padding: 18px;
+    text-align: left;
+}
+th {
+    background-color: #03a9f4;
+    color: white;
+    font-size: 1.15em;
+}
+tr:nth-child(even) { background-color: #e1f5fe; }
+tr:hover { background-color: #b3e5fc; }
+.schema {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 4px solid #4CAF50;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+}
+.checklist {
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 2px solid #8bc34a;
+}
+.video-box {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    border: 4px solid #2196F3;
+    margin: 25px 0;
+}
+ul, ol { margin: 20px 0; padding-left: 40px; }
+li { margin: 10px 0; line-height: 1.9; }
+.important { background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 5px solid #ff9800; margin: 15px 0; }
+.probleme {
+    background-color: #ffebee;
+    border: 3px solid #f44336;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+.solution {
+    background-color: #e8f5e9;
+    border: 3px solid #4CAF50;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+.composant-box {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    padding: 25px;
+    border-left: 8px solid #9c27b0;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>⚡ SÉANCE 3</h1>
+<h2 style="color: white; margin: 20px 0 10px 0; border: none; padding: 0;">Montage Électronique RÉEL</h2>
+<p style="font-size: 1.2em; margin: 0;">Durée : 1h30 | On passe à la PRATIQUE !</p>
+</header>
+
+<div class="objectif">
+<h3 style="margin-top: 0; color: #2e7d32; border: none; background: none; padding: 0;">🎯 OBJECTIFS de la séance :</h3>
+À la fin de cette séance, vous saurez :<br><br>
+✅ Identifier chaque <strong>COMPOSANT ÉLECTRONIQUE</strong><br>
+✅ Reconnaître le <strong>SENS DES LEDs</strong> (anode et cathode)<br>
+✅ Lire le <strong>CODE COULEUR</strong> d'une résistance<br>
+✅ Utiliser un <strong>BREADBOARD</strong> correctement<br>
+✅ Faire un <strong>MONTAGE COMPLET</strong> sans erreur<br>
+✅ Tester votre circuit avec un programme simple<br>
+✅ Dépanner en cas de problème<br><br>
+<strong>En résumé :</strong> Vous allez construire VOTRE feu tricolore de vos propres mains ! 🔧
+</div>
+
+<div class="securite">
+<h3 style="margin-top: 0; color: #bf360c;">⚠️ RÈGLES DE SÉCURITÉ - À LIRE ABSOLUMENT !</h3>
+
+<div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0;">
+<table>
+<tr style="background-color: #ffcdd2;">
+<th style="background-color: #f44336; width: 15%;">N°</th>
+<th style="background-color: #f44336;">RÈGLE OBLIGATOIRE</th>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">1</td>
+<td><strong>TOUJOURS débrancher l'USB</strong> avant de toucher aux composants ou aux fils</td>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">2</td>
+<td><strong>Vérifier DEUX FOIS</strong> votre montage avant de brancher l'Arduino</td>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">3</td>
+<td><strong>Appeler le professeur</strong> pour validation AVANT le premier branchement</td>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">4</td>
+<td><strong>NE JAMAIS forcer</strong> les composants (ils se cassent facilement)</td>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">5</td>
+<td><strong>PAS de court-circuit</strong> entre 5V et GND (ça peut endommager l'Arduino)</td>
+</tr>
+<tr>
+<td style="text-align: center; font-size: 1.5em; font-weight: bold;">6</td>
+<td><strong>Ranger proprement</strong> à la fin (composants fragiles)</td>
+</tr>
+</table>
+</div>
+
+<div class="attention" style="margin-top: 20px;">
+<strong>🚨 EN CAS DE PROBLÈME :</strong><br>
+• Si vous sentez une odeur bizarre → DÉBRANCHER IMMÉDIATEMENT<br>
+• Si un composant chauffe → DÉBRANCHER IMMÉDIATEMENT<br>
+• Si rien ne marche → PAS DE PANIQUE, on va dépanner ensemble !
+</div>
+</div>
+
+<h2>📦 PARTIE 1 : Découverte des composants</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🔍 Vérification du matériel</h3>
+
+Avant de commencer, vérifiez que vous avez TOUT le matériel nécessaire :
+
+<div class="checklist">
+<strong>✅ CHECKLIST DU MATÉRIEL :</strong><br><br>
+☐ 1 carte Arduino Uno (avec câble USB)<br>
+☐ 1 breadboard (plaque d'essai)<br>
+☐ 1 LED ROUGE<br>
+☐ 1 LED ORANGE (ou JAUNE)<br>
+☐ 1 LED VERTE<br>
+☐ 3 résistances 220Ω (Rouge-Rouge-Marron-Or)<br>
+☐ 7 fils de connexion (jumpers) de différentes couleurs<br>
+☐ 1 ordinateur avec Tinkercad ouvert (pour référence)<br><br>
+
+<strong>📸 CONSEIL :</strong> Prenez une photo de votre kit complet avant de commencer !
+</div>
+</div>
+
+<h3>💡 COMPOSANT 1 : La LED (Light Emitting Diode)</h3>
+
+<div class="composant-box">
+<h4 style="margin-top: 0; color: #6a1b9a;">📚 Tout savoir sur la LED</h4>
+
+<strong>Définition :</strong><br>
+LED = Light Emitting Diode = Diode Électro-Luminescente<br>
+C'est un composant qui transforme l'électricité en lumière.<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.2em;">ANATOMIE D'UNE LED</strong><br><br>
+<pre style="font-size: 1.1em;">
+        Vue de côté                Vue de dessus
+                                   
+         ╭───╮                        ___
+        │  o  │                      /   \
+        │     │  ← Corps           |  •  |  ← Petite pastille
+         ╰─┬─╯      en plastique    \___/      (électrode)
+           │ │                        | |
+           │ │                        | |
+      LONG │ │ COURT            Méplat (côté plat)
+      (+)  │ │ (-)                  indique le (-)
+           │ │
+      ANODE  CATHODE
+
+
+<strong>🔍 COMMENT RECONNAÎTRE LE SENS ?</strong>
+
+Méthode 1 : LES PATTES
+  ┌─────────────────────────────────┐
+  │ Patte LONGUE = ANODE (+)        │
+  │ → Va vers l'Arduino             │
+  │                                 │
+  │ Patte COURTE = CATHODE (-)      │
+  │ → Va vers GND (masse)           │
+  └─────────────────────────────────┘
+
+Méthode 2 : LE MÉPLAT (côté plat du corps)
+  ┌─────────────────────────────────┐
+  │ Côté PLAT = CATHODE (-)         │
+  │ Côté ARRONDI = ANODE (+)        │
+  └─────────────────────────────────┘
+
+Méthode 3 : À L'INTÉRIEUR (si transparent)
+  ┌─────────────────────────────────┐
+  │ Grande électrode = CATHODE (-)  │
+  │ Petite électrode = ANODE (+)    │
+  └─────────────────────────────────┘
+</pre>
+</div>
+
+<div class="attention">
+<strong>⚠️ SUPER IMPORTANT :</strong><br>
+• La LED fonctionne DANS UN SEUL SENS !<br>
+• Si vous la branchez à l'envers → Elle ne s'allume pas (mais ne casse pas)<br>
+• Si vous forcez du courant à l'envers → Elle peut griller !<br>
+• <strong>TOUJOURS</strong> mettre une résistance avec une LED !
+</div>
+
+<div class="exemple">
+<strong>💡 Astuce mnémotechnique :</strong><br><br>
+<strong>L</strong>ongue → <strong>L</strong>e <strong>+</strong> (Plus)<br>
+<strong>C</strong>ourte → <strong>C</strong>athode → le <strong>-</strong> (Moins)<br><br>
+Ou imaginez : La LED est un toboggan, le courant descend du LONG vers le COURT !
+</div>
+
+<h4>🎨 Les différentes couleurs de LEDs :</h4>
+
+<table>
+<tr><th>Couleur</th><th>Tension typique</th><th>Utilisation dans notre projet</th></tr>
+<tr><td style="background: #ffcdd2;"><strong>🔴 ROUGE</strong></td><td>1.8 - 2.2V</td><td>Signal STOP (feu rouge)</td></tr>
+<tr><td style="background: #fff9c4;"><strong>🟡 ORANGE/JAUNE</strong></td><td>2.0 - 2.4V</td><td>Signal ATTENTION (feu orange)</td></tr>
+<tr><td style="background: #c8e6c9;"><strong>🟢 VERTE</strong></td><td>2.0 - 3.0V</td><td>Signal PASSEZ (feu vert)</td></tr>
+</table>
+</div>
+
+<h3>🔲 COMPOSANT 2 : La résistance</h3>
+
+<div class="composant-box">
+<h4 style="margin-top: 0; color: #6a1b9a;">📚 Tout savoir sur la résistance</h4>
+
+<strong>Définition :</strong><br>
+Une résistance limite le courant électrique qui passe dans un circuit.<br>
+C'est comme un "ralentisseur" pour l'électricité.<br><br>
+
+<strong>🎯 Rôle dans notre projet :</strong><br>
+Protéger les LEDs en limitant le courant à 20mA maximum.<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.2em;">LIRE LE CODE COULEUR - 220Ω</strong><br><br>
+<pre style="font-size: 1.1em;">
+    La résistance (vue rapprochée)
+    
+    ╔═══════════════════════╗
+    ║ █ █ █           █     ║
+    ║ ║ ║ ║           ║     ║
+    ║ ║ ║ ║           ║     ║
+    ║ 1 2 3           4     ║
+    ╚═╤═╤═╤═══════════╤═════╝
+      │ │ │           │
+      │ │ │           └──── 4e bande : TOLÉRANCE
+      │ │ │                 Or = ±5%
+      │ │ │
+      │ │ └──────────────── 3e bande : MULTIPLICATEUR
+      │ │                   Marron = ×10
+      │ │
+      │ └────────────────── 2e bande : 2e CHIFFRE
+      │                     Rouge = 2
+      │
+      └──────────────────── 1e bande : 1er CHIFFRE
+                            Rouge = 2
+
+<strong>CALCUL :</strong>
+Chiffre 1 = 2
+Chiffre 2 = 2
+→ On obtient : 22
+
+Multiplicateur = ×10
+→ 22 × 10 = 220
+
+Résultat = 220Ω (Ohms)
+Tolérance = ±5% (peut varier entre 209Ω et 231Ω)
+</pre>
+</div>
+
+<div class="astuce">
+<strong>💡 Exercice rapide :</strong> Trouvez les 3 résistances de 220Ω dans votre kit !<br>
+Vérifiez qu'elles ont bien les bandes : <strong>Rouge - Rouge - Marron - Or</strong>
+</div>
+
+<div class="important">
+<strong>✅ BON À SAVOIR :</strong><br>
+• Les résistances n'ont PAS de sens → On peut les brancher dans n'importe quel sens<br>
+• Elles ne grillent presque jamais (très robustes)<br>
+• Si vous en mettez une plus forte (330Ω, 470Ω), ça marche aussi (LED juste moins lumineuse)
+</div>
+</div>
+
+<h3>🖥️ COMPOSANT 3 : L'Arduino Uno</h3>
+
+<div class="composant-box">
+<h4 style="margin-top: 0; color: #6a1b9a;">📚 Tout savoir sur l'Arduino</h4>
+
+<strong>Définition :</strong><br>
+L'Arduino Uno est une carte électronique programmable.<br>
+C'est le "cerveau" de notre système !<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.2em;">CARTE ARDUINO UNO - Vue détaillée</strong><br><br>
+<pre style="font-size: 1em;">
+   Port USB                   Bouton RESET
+    ═══╗                         ╔═╗
+       ║                         ║ ║
+   ┌───╨──────────────────────────╨─┐
+   │                                │
+   │  ┌──────────────┐              │
+   │  │  ATMEGA328P  │  ← Cerveau   │
+   │  │(Microcontrôleur)            │
+   │  └──────────────┘              │
+   │                                │
+   │  LED intégrée (pin 13)         │
+   │  • ← Clignote si ça marche     │
+   │                                │
+   ├────────────────────────────────┤
+   │  PINS NUMÉRIQUES (Digital)     │
+   │  ┌─┬─┬─┬─┬─┬─┬─┬─┬─┬─┬─┬─┬─┬─┐│
+   │  │0│1│2│3│4│5│6│7│8│9│10│11│12│13│←Nos LEDs
+   │  └─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┘│
+   │                                │
+   │  PINS ANALOGIQUES              │
+   │  ┌──┬──┬──┬──┬──┬──┐          │
+   │  │A0│A1│A2│A3│A4│A5│           │
+   │  └──┴──┴──┴──┴──┴──┘          │
+   │                                │
+   │  ALIMENTATION                  │
+   │  ┌───┬───┬───┬───┐            │
+   │  │5V │3.3│GND│VIN│             │
+   │  └───┴───┴───┴───┘            │
+   │         ↑                      │
+   │    Masse (0V)                  │
+   └────────────────────────────────┘
+</pre>
+</div>
+
+<div class="important">
+<strong>📍 PINS QUE NOUS UTILISONS :</strong><br><br>
+• <strong>Pin 13</strong> → LED ROUGE<br>
+• <strong>Pin 12</strong> → LED ORANGE<br>
+• <strong>Pin 11</strong> → LED VERTE<br>
+• <strong>GND</strong> → Toutes les cathodes (-) des LEDs<br>
+• <strong>USB</strong> → Alimentation 5V + programmation
+</div>
+
+<div class="attention">
+<strong>⚠️ À NE JAMAIS FAIRE :</strong><br>
+❌ Brancher directement 5V sur GND (court-circuit !)<br>
+❌ Tirer sur le câble USB (ça abîme le port)<br>
+❌ Mettre l'Arduino sur une surface métallique<br>
+❌ Brancher/débrancher des composants avec l'USB branché
+</div>
+</div>
+
+<h3>🔌 COMPOSANT 4 : Le Breadboard (plaque d'essai)</h3>
+
+<div class="composant-box">
+<h4 style="margin-top: 0; color: #6a1b9a;">📚 Tout savoir sur le breadboard</h4>
+
+<strong>Définition :</strong><br>
+Le breadboard (= plaque d'essai) permet de connecter des composants électroniques SANS SOUDURE !<br>
+C'est comme des "Legos pour l'électronique" 🎮<br><br>
+
+<div class="schema">
+<strong style="font-size: 1.2em;">FONCTIONNEMENT DU BREADBOARD</strong><br><br>
+<pre style="font-size: 1em;">
+   Vue de DESSUS du breadboard
+   
+   Ligne + (alimentation)
+   ▼
+   ┌─────────────────────────────────────┐
+   │ + + + + + + + + + + + + + + + + + + │ ← Rouge (tous reliés)
+   │ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ │ ← Bleu (tous reliés)
+   ├─────────────────────────────────────┤
+   │                                     │
+   │  a b c d e     f g h i j            │
+   │  • • • • •     • • • • •            │
+   │  • • • • •     • • • • •            │
+   │  • • • • •     • • • • •            │
+   │  • • • • •     • • • • •            │
+   │       ↑           ↑                 │
+   │    Reliés      Reliés               │
+   │   ensemble    ensemble              │
+   │                                     │
+   │  <───────>  |  <───────>            │
+   │   Groupe1   |   Groupe2             │
+   │          Rainure                    │
+   │         centrale                    │
+   │      (SÉPARATION)                   │
+   │                                     │
+   ├─────────────────────────────────────┤
+   │ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ │ ← Bleu (GND)
+   │ + + + + + + + + + + + + + + + + + + │ ← Rouge
+   └─────────────────────────────────────┘
+
+<strong>RÈGLES IMPORTANTES :</strong>
+
+1️⃣ Les trous d'une même LIGNE (a-b-c-d-e) sont connectés ENTRE EUX
+2️⃣ Les trous de l'autre côté (f-g-h-i-j) sont connectés ENTRE EUX
+3️⃣ La RAINURE CENTRALE sépare les deux côtés (pas de connexion)
+4️⃣ Les lignes + (rouge) et - (bleue) sont continues sur TOUTE la longueur
+5️⃣ On met généralement GND sur la ligne bleue (-)
+</pre>
+</div>
+
+<div class="exemple">
+<strong>💡 Exemple concret :</strong><br><br>
+Si je branche un fil dans le trou <strong>a5</strong> et une LED dans le trou <strong>c5</strong> :<br>
+→ Ils sont CONNECTÉS (même ligne horizontale)<br><br>
+
+Si je branche un fil dans le trou <strong>a5</strong> et une LED dans le trou <strong>f5</strong> :<br>
+→ Ils sont SÉPARÉS (rainure centrale entre eux)
+</div>
+
+<div class="astuce">
+<strong>💡 Conseil d'organisation :</strong><br>
+• Utilisez la ligne BLEUE (-) pour tout ce qui va vers GND<br>
+• Utilisez la ligne ROUGE (+) si vous avez besoin de distribuer du 5V<br>
+• Laissez de l'espace entre vos composants (plus facile à lire)
+</div>
+</div>
+
+<h2>🔧 PARTIE 2 : MONTAGE PAS À PAS</h2>
+
+<div class="attention">
+<h3 style="margin-top: 0;">⚠️ AVANT DE COMMENCER :</h3>
+
+<div class="checklist">
+☐ L'Arduino est <strong>DÉBRANCHÉ</strong> (pas de câble USB)<br>
+☐ Vous avez tout votre matériel devant vous<br>
+☐ Votre espace de travail est dégagé<br>
+☐ Vous avez votre schéma Tinkercad sous les yeux (référence)<br>
+☐ Le professeur est disponible pour vous aider<br>
+☐ Vous êtes prêt à prendre votre temps (pas de précipitation !)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">1</span> PRÉPARATION - Identifier les composants</h4>
+
+<div class="checklist">
+<strong>✅ Sortez et identifiez chaque composant :</strong><br><br>
+
+☐ <strong>Arduino Uno :</strong> carte bleue avec plein de pins<br>
+☐ <strong>Breadboard :</strong> plaque blanche/transparente avec trous<br>
+☐ <strong>LED rouge :</strong> vérifiez la couleur, identifiez patte longue (+)<br>
+☐ <strong>LED orange :</strong> vérifiez la couleur, identifiez patte longue (+)<br>
+☐ <strong>LED verte :</strong> vérifiez la couleur, identifiez patte longue (+)<br>
+☐ <strong>3 résistances 220Ω :</strong> vérifiez Rouge-Rouge-Marron-Or<br>
+☐ <strong>7 fils :</strong> choisissez des couleurs différentes si possible<br>
+  → Rouge pour la LED rouge<br>
+  → Orange/jaune pour la LED orange<br>
+  → Vert pour la LED verte<br>
+  → Noir pour GND
+</div>
+
+<div class="astuce">
+💡 <strong>Conseil :</strong> Posez chaque composant devant vous dans l'ordre d'utilisation. C'est comme préparer vos ingrédients avant de cuisiner !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">2</span> PLACEMENT - Arduino et Breadboard</h4>
+
+<div class="checklist">
+☐ Placez l'Arduino sur la GAUCHE de votre table<br>
+☐ Placez le breadboard sur la DROITE de l'Arduino<br>
+☐ Laissez 10-15 cm d'espace entre les deux (pour les fils)<br>
+☐ Orientez l'Arduino avec le port USB vers le haut ou la gauche<br>
+☐ Orientez le breadboard avec les lignes + et - visibles
+</div>
+
+<div class="important">
+<strong>📐 Position idéale :</strong><br>
+<pre>
+┌─────────────┐              ┌──────────────┐
+│             │              │ + + + + + +  │
+│   ARDUINO   │  ←10-15cm→   │ - - - - - -  │
+│     UNO     │              │              │
+│             │              │  BREADBOARD  │
+│    [USB]    │              │              │
+└─────────────┘              │ - - - - - -  │
+                             │ + + + + + +  │
+                             └──────────────┘
+</pre>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">3</span> INSÉRER LES LEDs SUR LE BREADBOARD</h4>
+
+<div class="attention">
+<strong>⚠️ SUPER IMPORTANT :</strong> Les LEDs doivent être placées à CHEVAL sur la RAINURE CENTRALE !<br>
+→ Patte longue (+) d'un côté, patte courte (-) de l'autre côté
+</div>
+
+<div class="schema">
+<strong>PLACEMENT DES 3 LEDs :</strong><br><br>
+<pre>
+BREADBOARD (vue de dessus)
+
+  Côté ARDUINO        |      Côté GND
+  a  b  c  d  e       |  f  g  h  i  j
+  •  •  •  •  •       |  •  •  •  •  •
+  •  •  •  •  •       |  •  •  •  •  •
+  
+Ligne 10: • [+LED ROUGE-]    ← LED ROUGE
+  
+Ligne 15: • [+LED ORANGE-]   ← LED ORANGE
+  
+Ligne 20: • [+LED VERTE-]    ← LED VERTE
+
+[+] = Patte LONGUE (anode)
+[-] = Patte COURTE (cathode)
+</pre>
+</div>
+
+<div class="checklist">
+<strong>✅ INSTRUCTIONS PRÉCISES :</strong><br><br>
+
+<strong>LED ROUGE :</strong><br>
+☐ Prenez la LED rouge<br>
+☐ Repérez la patte LONGUE (+)<br>
+☐ Insérez la patte LONGUE dans le trou <strong>d10</strong> (côté Arduino)<br>
+☐ Insérez la patte COURTE dans le trou <strong>f10</strong> (côté opposé)<br>
+☐ Appuyez doucement jusqu'à ce que la LED soit stable<br>
+☐ La LED doit être à CHEVAL sur la rainure centrale<br><br>
+
+<strong>LED ORANGE :</strong><br>
+☐ Prenez la LED orange/jaune<br>
+☐ Insérez la patte LONGUE (+) dans le trou <strong>d15</strong><br>
+☐ Insérez la patte COURTE (-) dans le trou <strong>f15</strong><br>
+☐ Vérifiez qu'elle est bien stable<br><br>
+
+<strong>LED VERTE :</strong><br>
+☐ Prenez la LED verte<br>
+☐ Insérez la patte LONGUE (+) dans le trou <strong>d20</strong><br>
+☐ Insérez la patte COURTE (-) dans le trou <strong>f20</strong><br>
+☐ Vérifiez qu'elle est bien stable
+</div>
+
+<div class="astuce">
+💡 <strong>Truc pour ne pas se tromper :</strong><br>
+Avant d'insérer, marquez mentalement : "Longue à gauche, courte à droite"<br>
+Répétez-le 3 fois avant de placer chaque LED !
+</div>
+
+<div class="attention">
+<strong>⚠️ VÉRIFICATION OBLIGATOIRE :</strong><br>
+Avant de continuer, vérifiez que :<br>
+✅ Les 3 LEDs sont bien à cheval sur la rainure<br>
+✅ Toutes les pattes LONGUES sont du même côté (gauche)<br>
+✅ Les LEDs sont stables (ne bougent pas)
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">4</span> INSÉRER LES RÉSISTANCES</h4>
+
+<div class="important">
+<strong>📍 Où placer les résistances ?</strong><br>
+Les résistances se placent ENTRE l'Arduino et les LEDs, du côté des ANODES (+)
+</div>
+
+<div class="checklist">
+<strong>✅ PLACEMENT DES 3 RÉSISTANCES :</strong><br><br>
+
+<strong>Résistance pour LED ROUGE :</strong><br>
+☐ Prenez une résistance 220Ω (Rouge-Rouge-Marron-Or)<br>
+☐ Pliez légèrement les pattes pour qu'elles soient espacées de 5 trous<br>
+☐ Insérez une patte dans le trou <strong>b10</strong> (même ligne que LED rouge +)<br>
+☐ Insérez l'autre patte dans le trou <strong>b5</strong> (5 lignes au-dessus)<br>
+☐ La résistance est maintenant verticale sur le breadboard<br><br>
+
+<strong>Résistance pour LED ORANGE :</strong><br>
+☐ Prenez une 2ème résistance 220Ω<br>
+☐ Insérez une patte dans <strong>b15</strong> (même ligne que LED orange +)<br>
+☐ Insérez l'autre patte dans <strong>b10</strong> (ou une ligne libre au-dessus)<br><br>
+
+<strong>Résistance pour LED VERTE :</strong><br>
+☐ Prenez la 3ème résistance 220Ω<br>
+☐ Insérez une patte dans <strong>b20</strong> (même ligne que LED verte +)<br>
+☐ Insérez l'autre patte dans <strong>b15</strong> (ou une ligne libre au-dessus)
+</div>
+
+<div class="schema">
+<strong>VUE D'ENSEMBLE avec LEDs ET Résistances :</strong><br><br>
+<pre>
+   a  b  c  d  e    |  f  g  h  i  j
+   
+5  •  R  •  •  •    |  •  •  •  •  •  ← Haut résistance rouge
+   •  |  •  •  •    |  •  •  •  •  •
+   •  |  •  •  •    |  •  •  •  •  •
+   •  |  •  •  •    |  •  •  •  •  •
+   •  |  •  •  •    |  •  •  •  •  •
+10 •  R [+LED ROUGE-] •  •  •  •  •  ← LED + Résistance rouge
+   •  |  •  •  •    |  •  •  •  •  •
+   •  R  •  •  •    |  •  •  •  •  •  ← Haut résistance orange
+   •  |  •  •  •    |  •  •  •  •  •
+   •  |  •  •  •    |  •  •  •  •  •
+15 •  R [+LED ORA.-] |  •  •  •  •  •  ← LED + Résistance orange
+   •  |  •  •  •    |  •  •  •  •  •
+   •  R  •  •  •    |  •  •  •  •  •  ← Haut résistance verte
+   •  |  •  •  •    |  •  •  •  •  •
+   •  |  •  •  •    |  •  •  •  •  •
+20 •  R [+LED VERTE-]|  •  •  •  •  •  ← LED + Résistance verte
+
+R = Résistance 220Ω
+| = Connexion verticale
+</pre>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">5</span> CONNEXION : Arduino → Résistances</h4>
+
+<div class="important">
+<strong>🎯 Objectif :</strong> Relier chaque PIN de l'Arduino au HAUT de chaque résistance
+</div>
+
+<div class="checklist">
+<strong>✅ CÂBLAGE Arduino vers Résistances :</strong><br><br>
+
+<strong>Connexion LED ROUGE (Pin 13) :</strong><br>
+☐ Prenez un fil ROUGE (si possible)<br>
+☐ Insérez une extrémité dans le <strong>Pin 13</strong> de l'Arduino<br>
+☐ Insérez l'autre extrémité dans le trou <strong>a5</strong> (haut de la résistance rouge)<br>
+☐ Le fil relie maintenant Arduino Pin 13 → Résistance rouge<br><br>
+
+<strong>Connexion LED ORANGE (Pin 12) :</strong><br>
+☐ Prenez un fil ORANGE ou JAUNE (si possible)<br>
+☐ Pin 12 Arduino → trou <strong>a10</strong> (haut résistance orange)<br><br>
+
+<strong>Connexion LED VERTE (Pin 11) :</strong><br>
+☐ Prenez un fil VERT (si possible)<br>
+☐ Pin 11 Arduino → trou <strong>a15</strong> (haut résistance verte)
+</div>
+
+<div class="astuce">
+💡 <strong>Conseil :</strong> Utilisez des fils de couleurs correspondantes :<br>
+• Rouge pour la LED rouge<br>
+• Orange/jaune pour la LED orange<br>
+• Vert pour la LED verte<br>
+→ Plus facile pour repérer les connexions et corriger les erreurs !
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">6</span> CONNEXION : Toutes les cathodes → GND</h4>
+
+<div class="important">
+<strong>🎯 Objectif :</strong> Relier toutes les pattes COURTES (-) des LEDs vers la ligne BLEUE (-) du breadboard, puis relier cette ligne au GND de l'Arduino
+</div>
+
+<div class="checklist">
+<strong>✅ ÉTAPE 6A : Relier les cathodes à la ligne GND :</strong><br><br>
+
+☐ Prenez un petit fil (n'importe quelle couleur)<br>
+☐ Reliez le trou <strong>g10</strong> (cathode LED rouge) → ligne BLEUE (-) du breadboard<br><br>
+
+☐ Prenez un 2ème petit fil<br>
+☐ Reliez le trou <strong>g15</strong> (cathode LED orange) → ligne BLEUE (-)<br><br>
+
+☐ Prenez un 3ème petit fil<br>
+☐ Reliez le trou <strong>g20</strong> (cathode LED verte) → ligne BLEUE (-)<br><br>
+
+<strong>✅ ÉTAPE 6B : Relier la ligne GND à l'Arduino :</strong><br><br>
+
+☐ Prenez un fil NOIR (si possible, pour bien identifier GND)<br>
+☐ Insérez une extrémité dans un <strong>GND</strong> de l'Arduino<br>
+☐ Insérez l'autre extrémité dans la ligne BLEUE (-) du breadboard<br>
+☐ Maintenant, toutes les cathodes sont reliées à GND !
+</div>
+
+<div class="schema">
+<strong>SCHÉMA COMPLET FINAL :</strong><br><br>
+<pre>
+ARDUINO UNO              BREADBOARD
+                         
+Pin 13 ──────rouge─────→ a5  [R] b10 [+LED R-] f10
+                                                 |
+Pin 12 ──────orange────→ a10 [R] b15 [+LED O-] f15
+                                                 |
+Pin 11 ──────vert──────→ a15 [R] b20 [+LED V-] f20
+                                                 |
+                                                 ↓
+GND ───────noir────────→ Ligne BLEUE (-) ←──────┘
+                         Toutes les cathodes reliées ici
+
+
+<strong>Résumé des connexions :</strong>
+
+Arduino Pin 13 → Résistance → LED Rouge (+)
+                                    ↓ (-)
+Arduino Pin 12 → Résistance → LED Orange (+)
+                                    ↓ (-)
+Arduino Pin 11 → Résistance → LED Verte (+)
+                                    ↓ (-)
+                                    ↓
+Arduino GND ←─────────────────── Ligne GND (toutes les cathodes)
+</pre>
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">7</span> VÉRIFICATION COMPLÈTE AVANT BRANCHEMENT</h4>
+
+<div class="attention">
+<strong>🚨 ÉTAPE CRUCIALE - NE PAS SAUTER !</strong><br>
+C'est le moment de tout vérifier AVANT de brancher l'Arduino !
+</div>
+
+<div class="checklist">
+<strong>✅ CHECKLIST DE VÉRIFICATION (Cochez chaque point) :</strong><br><br>
+
+<strong>COMPOSANTS :</strong><br>
+☐ 3 LEDs insérées sur le breadboard<br>
+☐ 3 résistances de 220Ω insérées<br>
+☐ Toutes les LEDs ont la patte LONGUE (+) du même côté<br><br>
+
+<strong>CONNEXIONS ARDUINO → RÉSISTANCES :</strong><br>
+☐ Pin 13 relié au haut de la résistance de la LED rouge<br>
+☐ Pin 12 relié au haut de la résistance de la LED orange<br>
+☐ Pin 11 relié au haut de la résistance de la LED verte<br><br>
+
+<strong>CONNEXIONS LEDs → GND :</strong><br>
+☐ Les 3 cathodes (-) des LEDs sont reliées à la ligne bleue (-)<br>
+☐ La ligne bleue (-) est reliée au GND de l'Arduino<br><br>
+
+<strong>SÉCURITÉ :</strong><br>
+☐ Aucun fil ne touche deux pins en même temps<br>
+☐ Pas de court-circuit visible (5V vers GND directement)<br>
+☐ Tous les composants sont bien enfoncés et stables<br>
+☐ Aucun fil ne pend dans le vide<br><br>
+
+<strong>🧑‍🏫 VALIDATION PROFESSEUR :</strong><br>
+☐ Le professeur a vérifié et validé le montage<br>
+☐ Vous avez l'autorisation de brancher l'USB
+</div>
+
+<div class="important">
+<strong>📸 AVANT DE BRANCHER :</strong><br>
+Prenez une photo de votre montage ! Ça vous servira si vous devez le refaire ou en cas de problème.
+</div>
+</div>
+
+<div class="etape">
+<h4><span class="numero-etape">8</span> PREMIER TEST (Sans programme pour l'instant)</h4>
+
+<div class="checklist">
+☐ Le professeur a validé votre montage<br>
+☐ Branchez le câble USB à l'Arduino<br>
+☐ Branchez l'autre bout du câble USB à l'ordinateur<br>
+☐ Une LED verte sur l'Arduino s'allume (la LED "ON") → C'est normal !<br>
+☐ Observez : vos 3 LEDs colorées sont-elles éteintes ? → C'est normal ! On n'a pas encore programmé
+</div>
+
+<div class="astuce">
+💡 <strong>Ce qui est NORMAL :</strong><br>
+✅ La LED verte "ON" sur l'Arduino est allumée (alimentation OK)<br>
+✅ Vos 3 LEDs colorées sont ÉTEINTES (pas encore de programme)<br>
+✅ Parfois la LED intégrée (pin 13) clignote un peu (programme par défaut)<br><br>
+
+<strong>Ce qui est ANORMAL :</strong><br>
+❌ Ça sent bizarre (odeur de brûlé) → DÉBRANCHER IMMÉDIATEMENT<br>
+❌ Un composant chauffe → DÉBRANCHER IMMÉDIATEMENT<br>
+❌ La LED "ON" de l'Arduino ne s'allume pas → Problème d'alimentation<br>
+❌ Une de vos LEDs est très lumineuse → Résistance manquante !
+</div>
+</div>
+
+</div>
+
+<h2>🔧 PARTIE 3 : DÉPANNAGE - Problèmes fréquents</h2>
+
+<div class="encadre">
+<h3 style="margin-top: 0; border: none; background: none; padding: 0;">🛠️ Guide de dépannage complet</h3>
+
+<div class="probleme">
+<h4>❌ PROBLÈME 1 : Aucune LED ne s'allume</h4>
+
+<strong>Causes possibles :</strong><br>
+• Pas encore de programme chargé → NORMAL à ce stade !<br>
+• GND pas connecté correctement<br>
+• Arduino pas alimenté (câble USB débranché ou défectueux)<br>
+• Toutes les LEDs à l'envers
+</div>
+
+<div class="solution">
+<h4>✅ SOLUTIONS :</h4>
+
+<div class="checklist">
+☐ Vérifiez que le câble USB est bien branché des deux côtés<br>
+☐ Vérifiez que la LED verte "ON" de l'Arduino est allumée<br>
+☐ Vérifiez la connexion GND (fil noir) Arduino → ligne bleue<br>
+☐ Vérifiez que les cathodes des LEDs vont bien vers la ligne bleue<br>
+☐ Attendez d'avoir chargé un programme (séance suivante) !
+</div>
+</div>
+
+<div class="probleme">
+<h4>❌ PROBLÈME 2 : Une seule LED ne s'allume pas</h4>
+
+<strong>Causes possibles :</strong><br>
+• LED à l'envers (anode et cathode inversées)<br>
+• LED grillée (rare mais possible)<br>
+• Mauvaise connexion (fil mal enfoncé)<br>
+• Résistance mal placée
+</div>
+
+<div class="solution">
+<h4>✅ SOLUTIONS :</h4>
+
+<div class="checklist">
+☐ Vérifiez le SENS de la LED (patte longue du bon côté ?)<br>
+☐ Essayez de retourner la LED (DÉBRANCHEZ l'USB d'abord !)<br>
+☐ Vérifiez que la résistance est bien connectée<br>
+☐ Vérifiez le fil entre Arduino et résistance<br>
+☐ Vérifiez la connexion cathode → GND<br>
+☐ Testez avec une autre LED (peut-être grillée)
+</div>
+</div>
+
+<div class="probleme">
+<h4>❌ PROBLÈME 3 : LED très faible (éclaire à peine)</h4>
+
+<strong>Causes possibles :</strong><br>
+• Résistance trop forte (pas 220Ω)<br>
+• Mauvais contact quelque part<br>
+• LED de mauvaise qualité
+</div>
+
+<div class="solution">
+<h4>✅ SOLUTIONS :</h4>
+
+<div class="checklist">
+☐ Vérifiez le code couleur : Rouge-Rouge-Marron-Or = 220Ω<br>
+☐ Enfoncez bien tous les composants (meilleur contact)<br>
+☐ Vérifiez que les fils sont bien enfoncés dans les pins<br>
+☐ Si vraiment trop faible, essayez une résistance de 150Ω (si disponible)
+</div>
+</div>
+
+<div class="probleme">
+<h4>❌ PROBLÈME 4 : LED grillée (sent bizarre, noircie)</h4>
+
+<strong>Causes possibles :</strong><br>
+• Branchée SANS résistance<br>
+• Court-circuit<br>
+• Trop de courant
+</div>
+
+<div class="solution">
+<h4>✅ SOLUTIONS :</h4>
+
+<div class="checklist">
+☐ DÉBRANCHER immédiatement l'USB<br>
+☐ Remplacez la LED grillée par une neuve<br>
+☐ Vérifiez qu'il y a bien une résistance 220Ω en série<br>
+☐ Faites valider le montage par le professeur avant de rebrancher
+</div>
+</div>
+
+<div class="probleme">
+<h4>❌ PROBLÈME 5 : L'Arduino ne répond plus, se comporte bizarrement</h4>
+
+<strong>Causes possibles :</strong><br>
+• Court-circuit quelque part<br>
+• Mauvaise manipulation
+</div>
+
+<div class="solution">
+<h4>✅ SOLUTIONS :</h4>
+
+<div class="checklist">
+☐ DÉBRANCHER l'USB<br>
+☐ Attendre 10 secondes<br>
+☐ Vérifier TOUT le montage<br>
+☐ Appuyer sur le bouton RESET de l'Arduino<br>
+☐ Rebrancher l'USB<br>
+☐ Si ça ne marche toujours pas, appeler le professeur
+</div>
+</div>
+</div>
+
+<h2>📺 VIDÉOS TUTORIELLES</h2>
+
+<div class="video-box">
+<h3 style="margin-top: 0;">🎬 Vidéos pour le montage :</h3>
+
+<div class="etape">
+<h4>Vidéo 1 : "Monter une LED sur Arduino"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"arduino LED breadboard tutoriel français débutant"</em><br>
+<strong>⏱️ Durée :</strong> 5-10 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Comment brancher une LED correctement<br>
+• Le sens de la LED (anode/cathode)<br>
+• L'importance de la résistance
+</div>
+
+<div class="etape">
+<h4>Vidéo 2 : "Utiliser un breadboard"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"breadboard comment ça marche explication"</em><br>
+<strong>⏱️ Durée :</strong> 3-5 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Comment les trous sont connectés<br>
+• La rainure centrale<br>
+• Les lignes + et -
+</div>
+
+<div class="etape">
+<h4>Vidéo 3 : "Feu tricolore Arduino - Montage complet"</h4>
+<strong>🔍 Recherche YouTube :</strong> <em>"traffic light arduino wiring tutorial"</em><br>
+<strong>⏱️ Durée :</strong> 8-12 minutes<br>
+<strong>🎯 Ce qu'il faut retenir :</strong><br>
+• Voir le câblage complet en vidéo<br>
+• Les erreurs à éviter<br>
+• Le test final
+</div>
+</div>
+
+<h2>📚 CE QU'IL FAUT RETENIR</h2>
+
+<div class="important">
+<h3 style="margin-top: 0;">✨ Les 15 points essentiels :</h3>
+
+<table>
+<tr><th style="width: 5%;">N°</th><th>Point clé à retenir</th></tr>
+<tr><td>1</td><td><strong>TOUJOURS débrancher</strong> l'Arduino avant de toucher au montage</td></tr>
+<tr><td>2</td><td>Une LED a <strong>2 pattes différentes</strong> : LONGUE (+) et COURTE (-)</td></tr>
+<tr><td>3</td><td>La patte <strong>LONGUE</strong> va vers l'Arduino, la <strong>COURTE</strong> vers GND</td></tr>
+<tr><td>4</td><td>Les résistances <strong>n'ont pas de sens</strong> (on peut les mettre dans les 2 sens)</td></tr>
+<tr><td>5</td><td>Code couleur 220Ω : <strong>Rouge-Rouge-Marron-Or</strong></td></tr>
+<tr><td>6</td><td>Le breadboard : les trous d'une même <strong>ligne horizontale</strong> sont reliés</td></tr>
+<tr><td>7</td><td>La <strong>rainure centrale</strong> sépare les deux côtés du breadboard</td></tr>
+<tr><td>8</td><td>Pins utilisés : <strong>13=Rouge, 12=Orange, 11=Vert</strong></td></tr>
+<tr><td>9</td><td><strong>Toutes les cathodes (-)</strong> vont vers la même ligne GND</td></tr>
+<tr><td>10</td><td><strong>Une résistance</strong> entre CHAQUE LED et l'Arduino</td></tr>
+<tr><td>11</td><td>Vérifier <strong>DEUX FOIS</strong> avant de brancher l'USB</td></tr>
+<tr><td>12</td><td>Faire valider par le <strong>professeur</strong> avant le premier test</td></tr>
+<tr><td>13</td><td>Si ça sent bizarre ou chauffe → <strong>DÉBRANCHER immédiatement</strong></td></tr>
+<tr><td>14</td><td>Les LEDs ne s'allument pas sans programme → C'est <strong>NORMAL</strong></td></tr>
+<tr><td>15</td><td>Prendre une <strong>PHOTO</strong> du montage réussi pour référence</td></tr>
+</table>
+</div>
+
+<div class="attention">
+<h3 style="margin-top: 0;">📝 POUR LA PROCHAINE SÉANCE :</h3>
+
+✅ <strong>VOTRE MONTAGE</strong> doit être complet et fonctionnel<br>
+✅ <strong>NE PAS DÉMONTER</strong> ! Laissez tout en place pour la prochaine fois<br>
+✅ <strong>PHOTO DE SECOURS</strong> : Prenez une photo au cas où<br>
+✅ <strong>À RÉVISER</strong> : Les numéros de pins (11, 12, 13)<br>
+✅ <strong>À REGARDER</strong> : Au moins 1 vidéo de montage Arduino<br><br>
+
+<strong>PROCHAINE SÉANCE :</strong> On va étudier les chaînes d'information et d'énergie ! 🔄
+</div>
+
+<div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #0288d1, #03a9f4); color: white; border-radius: 12px;">
+<h2 style="color: white; border: none; margin: 0;">🎉 FÉLICITATIONS !</h2>
+<p style="font-size: 1.3em; margin: 15px 0 0 0;">Vous avez construit votre premier circuit électronique !</p>
+<p style="font-size: 1.1em; margin: 10px 0 0 0;">Prochaine étape : Comprendre comment l'information circule 🔄</p>
+</div>
+
+</div>
+
+</body>
+</html>
